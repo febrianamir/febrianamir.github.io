@@ -21,4 +21,8 @@ pagerSize = 10
   [markup.goldmark]
     [markup.goldmark.renderer]
       unsafe = true
+
+[[menus.main]]
+  name = "BikininCV"
+  url = "/tools/bikinincv/"
     
