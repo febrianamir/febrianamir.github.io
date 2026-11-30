@@ -7,7 +7,7 @@ Production platforms as stations on the career line.
 <ol class="stops" data-line="career">
   {{- range hugo.Data.projects }}
   <li class="stop project" id="project-{{ .id }}">
-    <a class="project-shot" href="{{ .url }}" rel="noopener" tabindex="-1" aria-hidden="true">
+    <a class="project-shot" href="{{ .url }}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
       {{ partial "img.html" (dict "src" .image "alt" "" "sizes" "(min-width: 960px) 520px, 90vw" "widths" (slice 600 1040 1400)) }}
     </a>
     <div class="project-copy">
@@ -18,7 +18,7 @@ Production platforms as stations on the career line.
       {{- end }}
       <p class="stop-meta">{{ index .kind $lang }} · {{ T "workProject" }}</p>
       <p>{{ index .summary $lang }}</p>
-      <a class="text-action" href="{{ .url }}" rel="noopener">{{ T "visitSite" (dict "host" .host) }} {{ partial "arrow.html" "out" }}</a>
+      <a class="text-action" href="{{ .url }}" target="_blank" rel="noopener">{{ T "visitSite" (dict "host" .host) }} {{ partial "arrow.html" "out" }}{{ partial "new-tab.html" . }}</a>
     </div>
   </li>
   {{- end }}

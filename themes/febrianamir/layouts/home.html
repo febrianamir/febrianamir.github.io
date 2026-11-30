@@ -19,13 +19,13 @@
         </span>
         <span class="signboard-arrow">{{ partial "arrow.html" "down" }}</span>
       </a>
-      <a class="signboard" data-line="freelance" href="{{ $wa }}" rel="noopener">
+      <a class="signboard" data-line="freelance" href="{{ $wa }}" target="_blank" rel="noopener">
         <span class="line-bullet" data-line="freelance" aria-hidden="true">{{ T "freelanceLetter" }}</span>
         <span class="signboard-text">
           <span class="signboard-label">{{ T "buildQuestion" }}</span>
           <span class="signboard-action">{{ T "startProject" }}</span>
         </span>
-        <span class="signboard-arrow">{{ partial "arrow.html" "right" }}</span>
+        <span class="signboard-arrow">{{ partial "arrow.html" "right" }}</span>{{ partial "new-tab.html" . }}
       </a>
     </div>
     <p class="hero-alt">{{ T "heroAlt" }} <a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
@@ -89,9 +89,9 @@
         {{- end }}
       </ol>
       <div class="process-cta">
-        <a class="signboard signboard-compact" data-line="freelance" href="{{ $wa }}" rel="noopener">
+        <a class="signboard signboard-compact" data-line="freelance" href="{{ $wa }}" target="_blank" rel="noopener">
           <span class="signboard-text"><span class="signboard-action">{{ T "messageWhatsApp" }}</span></span>
-          <span class="signboard-arrow">{{ partial "arrow.html" "right" }}</span>
+          <span class="signboard-arrow">{{ partial "arrow.html" "right" }}</span>{{ partial "new-tab.html" . }}
         </a>
         <p>{{ T "orEmail" }} <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>. {{ T "replyLanguages" }}</p>
       </div>
@@ -198,8 +198,8 @@
             <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>
             <button class="copy-btn" type="button" data-copy="{{ $p.email }}" data-copied="{{ T "copied" }}" data-failed="{{ T "copyFailed" }}">{{ T "copy" }}</button>
           </li>
-          <li><a href="{{ $p.linkedin }}" rel="me noopener">LinkedIn</a></li>
-          <li><a href="{{ $p.github }}" rel="me noopener">GitHub</a></li>
+          <li><a href="{{ $p.linkedin }}" target="_blank" rel="me noopener">LinkedIn{{ partial "new-tab.html" . }}</a></li>
+          <li><a href="{{ $p.github }}" target="_blank" rel="me noopener">GitHub{{ partial "new-tab.html" . }}</a></li>
         </ul>
       </div>
       <div class="terminus-col" data-line="freelance">
@@ -209,7 +209,7 @@
         </h3>
         <p>{{ T "projectsText" }}</p>
         <ul class="contact-list">
-          <li><a href="{{ $wa }}" rel="noopener">WhatsApp {{ $p.whatsappDisplay }}</a></li>
+          <li><a href="{{ $wa }}" target="_blank" rel="noopener">WhatsApp {{ $p.whatsappDisplay }}{{ partial "new-tab.html" . }}</a></li>
           <li><a href="mailto:{{ $p.email }}?subject={{ replace (urlquery (T "emailSubject")) "+" "%20" }}">{{ T "emailAboutProject" }}</a></li>
         </ul>
       </div>
