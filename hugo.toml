@@ -6,7 +6,8 @@ pagerSize = 10
 
 [params]
   author = 'Febrian Amir'
-  description = 'Software Developer'
+  description = 'Febrian Amir is a software engineer in Jakarta with 4+ years in Go and JavaScript. Open to a full-time role, and taking freelance projects: web apps, MVPs, backends and APIs.'
+  tagline = 'Software engineer who ships whole products'
   github = 'https://github.com/febrianamir'
 
 [caches]
@@ -23,6 +24,26 @@ pagerSize = 10
       unsafe = true
 
 [[menus.main]]
-  name = "BikininCV"
-  url = "/tools/bikinincv/"
-    
+  name = 'Work'
+  url = '/#work'
+  weight = 10
+
+[[menus.main]]
+  name = 'Services'
+  url = '/#services'
+  weight = 20
+
+[[menus.main]]
+  name = 'Experience'
+  url = '/#experience'
+  weight = 30
+
+[[menus.main]]
+  name = 'Writing'
+  pageRef = '/posts'
+  weight = 40
+
+[[menus.main]]
+  name = 'BikininCV'
+  url = '/tools/bikinincv/'
+  weight = 50

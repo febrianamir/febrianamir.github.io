@@ -1,3 +1,12 @@
-<footer class="footer">
-  <p>&copy; {{ now.Year }} {{ site.Title }}. All rights reserved.</p>
+{{- $p := site.Data.profile }}
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <p>© {{ now.Year }} Febrian Amir · {{ $p.location }}</p>
+    <ul class="footer-links">
+      <li><a href="mailto:{{ $p.email }}">Email</a></li>
+      <li><a href="{{ $p.github }}" rel="me">GitHub</a></li>
+      <li><a href="{{ $p.linkedin }}" rel="me">LinkedIn</a></li>
+      <li><a href="{{ $p.cv }}" download>CV (PDF)</a></li>
+    </ul>
+  </div>
 </footer>

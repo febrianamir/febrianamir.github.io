@@ -1,0 +1,32 @@
+{{- /*
+Responsive image from assets/.
+@context {string} src     Path under assets/.
+@context {string} alt     Alt text.
+@context {string} sizes   sizes attribute.
+@context {slice}  widths  Widths to generate.
+@context {string} class   Optional class.
+@context {bool}   eager   Load eagerly (above the fold).
+*/ -}}
+{{- with resources.Get .src }}
+  {{- $img := . }}
+  {{- $set := slice }}
+  {{- $last := "" }}
+  {{- range $.widths }}
+    {{- if le . $img.Width }}
+      {{- $r := $img.Resize (printf "%dx webp q78" .) }}
+      {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
+      {{- $last = $r }}
+    {{- end }}
+  {{- end }}
+  <img
+    src="{{ $last.RelPermalink }}"
+    srcset="{{ delimit $set ", " }}"
+    sizes="{{ $.sizes }}"
+    width="{{ $last.Width }}" height="{{ $last.Height }}"
+    alt="{{ $.alt }}"
+    {{ with $.class }}class="{{ . }}"{{ end }}
+    {{ if $.eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }}
+    decoding="async">
+{{- else }}
+  {{- errorf "img partial: asset %q not found" .src }}
+{{- end }}

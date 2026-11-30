@@ -1,0 +1,44 @@
+# Production platforms shown on the home page and /projects/.
+# image: path under assets/
+- id: mslelang
+  name: MSL Lelang
+  kind: Auction platform
+  url: https://mslelang.co.id
+  host: mslelang.co.id
+  image: images/projects/mslelang.jpg
+  summary: >-
+    Mitra Solusi Lelang runs scheduled auctions of vehicles and other goods.
+    The platform publishes auction catalogs and schedules, handles participant
+    registration, and takes bids online.
+
+- id: caready
+  name: Caready
+  kind: Auction platform
+  url: https://caready.co.id
+  host: caready.co.id
+  image: images/projects/caready.jpg
+  summary: >-
+    Online auctions for cars, motorcycles, electronics, heavy equipment and
+    more, with lot catalogs, auction schedules and bidding flows.
+
+- id: tomazz
+  name: Tomazz
+  kind: Business marketplace
+  url: https://tomazz.co.id
+  host: tomazz.co.id
+  image: images/projects/tomazz.jpg
+  summary: >-
+    A marketplace for buying and selling businesses in Indonesia. It connects
+    owners, buyers and advisors through listings, valuation data and
+    transaction flows.
+
+- id: birdmobil
+  name: Birdmobil
+  kind: Used-car commerce & inspection
+  url: https://birdmobil.id
+  host: birdmobil.id
+  image: images/projects/birdmobil.jpg
+  summary: >-
+    Bluebird Group's platform for listing, inspecting and selling used cars.
+    Inventory, inspection data, transactions and service records live in one
+    system.

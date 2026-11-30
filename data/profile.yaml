@@ -1,0 +1,63 @@
+# Single source for contact details and CV facts used across the theme.
+# Keep in step with static/documents/cv-febrian-amir.pdf (source: cv-content.json).
+email: febrianamir.work@gmail.com
+whatsapp: "62882022338723"
+whatsappDisplay: "+62 882-0223-38723"
+whatsappMessage: "Hi Febrian, I'd like to talk about a project."
+github: https://github.com/febrianamir
+linkedin: https://www.linkedin.com/in/febrianamir
+cv: /documents/cv-febrian-amir.pdf
+location: Jakarta, Indonesia
+
+experience:
+  - id: codr
+    company: PT Kode Inovasi Teknologi (CODR)
+    short: CODR
+    role: Backend Engineer
+    start: Sep 2022
+    end: Oct 2025
+    points:
+      - Built distributed, microservice-based systems for automotive commerce, B2B marketplaces, auctions and vehicle inspection.
+      - Integrated Odoo ERP with internal platforms, automating key workflows and cutting manual data entry.
+      - Connected Xendit payments (Virtual Account and QR code) so transactions process automatically.
+      - Built Kafka and Redis workers for asynchronous processing, and schedulers for maintenance and business operations.
+      - Migrated REST APIs from Laravel to Go for better performance.
+      - Monitored and debugged production with Elasticsearch, Sentry and SigNoz, working in Agile with PM, EM, QA and DevOps.
+  - id: batara
+    company: PT. Batara Guru Teknologi
+    short: Batara Guru
+    role: Full Stack Developer
+    start: Sep 2021
+    end: Aug 2022
+    points:
+      - Mostly backend, across the whole application lifecycle, from requirements with the UI/UX team to production.
+      - Built REST APIs with Go, Redis, MongoDB and MinIO object storage.
+      - Built React and Next.js interfaces and connected them to those APIs.
+      - Tested, debugged and optimized, then deployed to production VPS servers and shipped client-requested features.
+
+education:
+  - school: Dumbways Indonesia
+    detail: Fullstack JavaScript Bootcamp. REST APIs with Node.js, Express and MySQL, JWT auth, React and React Native.
+    when: Jun – Aug 2021
+
+skills:
+  - group: Languages
+    items: [Go, JavaScript, PHP]
+  - group: Backend
+    items: [Node.js, Express, Laravel, Gin, GORM]
+  - group: Data & caching
+    items: [PostgreSQL, MySQL, MongoDB, Redis, SQLite]
+  - group: Messaging
+    items: [Kafka, Google Pub/Sub]
+  - group: Frontend
+    items: [React, Next.js, Svelte]
+  - group: API docs
+    items: [Swagger, API Blueprint]
+  - group: Tools
+    items: [Docker, Git, Claude Code]
+
+languages:
+  - name: Indonesian
+    level: Native
+  - name: English
+    level: Intermediate

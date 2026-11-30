@@ -1,51 +1,88 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const body = document.body;
-  const btn = document.getElementById('header-theme-toggle');
-  
-  const setTheme = (theme) => {
-    if (theme === 'dark') {
-      body.classList.add('dark');
-    } else {
-      body.classList.remove('dark');
+// Theme: the inline script in <head> sets data-theme before paint; this wires the toggle.
+function initThemeToggle() {
+  const root = document.documentElement;
+  const btn = document.querySelector('[data-theme-toggle]');
+  if (!btn) return;
+
+  const label = () => {
+    const night = root.dataset.theme === 'dark';
+    btn.setAttribute('aria-label', night ? 'Switch to day map' : 'Switch to night map');
+  };
+  label();
+
+  btn.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) { /* private mode */ }
+    label();
+  });
+}
+
+// Route map: hovering or focusing a line key or a station isolates that line.
+function initRouteMap() {
+  document.querySelectorAll('[data-routemap]').forEach((map) => {
+    const set = (line) => {
+      if (line) map.dataset.active = line;
+      else delete map.dataset.active;
+    };
+
+    map.querySelectorAll('.rm-group').forEach((group) => {
+      const line = group.dataset.line;
+      group.addEventListener('pointerenter', () => set(line));
+      group.addEventListener('pointerleave', () => set(null));
+      group.addEventListener('focusin', () => set(line));
+      group.addEventListener('focusout', () => set(null));
+    });
+
+    map.querySelectorAll('[data-key]').forEach((key) => {
+      const line = key.dataset.key;
+      key.addEventListener('pointerenter', () => set(line));
+      key.addEventListener('pointerleave', () => set(null));
+      key.addEventListener('focus', () => set(line));
+      key.addEventListener('blur', () => set(null));
+    });
+  });
+}
+
+// Copy buttons: copy the value and confirm in place.
+function initCopyButtons() {
+  document.querySelectorAll('[data-copy]').forEach((btn) => {
+    if (!navigator.clipboard) {
+      btn.hidden = true;
+      return;
     }
-    localStorage.setItem('theme', theme);
-  };
+    const idle = btn.textContent;
+    let timer;
+    btn.addEventListener('click', async () => {
+      clearTimeout(timer);
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy);
+        btn.textContent = 'Copied';
+        btn.dataset.state = 'done';
+      } catch (e) {
+        btn.textContent = 'Copy failed';
+      }
+      timer = setTimeout(() => {
+        btn.textContent = idle;
+        delete btn.dataset.state;
+      }, 1800);
+    });
+  });
+}
 
-  const toggle = () => {
-    const newTheme = body.classList.contains('dark') ? 'light' : 'dark';
-    setTheme(newTheme);
-  };
-
-  // Check for saved theme preference, default to dark
-  const savedTheme = localStorage.getItem('theme');
-  if (savedTheme) {
-    setTheme(savedTheme);
-  } else {
-    // Default to dark mode if no preference saved
-    setTheme('dark');
-  }
-
-  if (btn) {
-    btn.addEventListener('click', toggle);
-  }
-
-  // Image zoom/lightbox
-  initImageZoom();
-});
-
+// Image zoom for article images.
 function initImageZoom() {
-  const contentImages = document.querySelectorAll('.content img');
-  if (!contentImages.length) return;
+  const images = document.querySelectorAll('.prose img');
+  if (!images.length) return;
 
-  // Create modal
   const modal = document.createElement('div');
   modal.className = 'img-modal';
+  modal.setAttribute('role', 'dialog');
+  modal.setAttribute('aria-modal', 'true');
+  modal.setAttribute('aria-label', 'Enlarged image');
   modal.innerHTML = `
-    <button class="img-modal-close" aria-label="Close">
-      <svg viewBox="0 0 24 24" fill="none">
-        <line x1="18" y1="6" x2="6" y2="18"/>
-        <line x1="6" y1="6" x2="18" y2="18"/>
-      </svg>
+    <button class="img-modal-close" type="button" aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
     </button>
     <img src="" alt="">
   `;
@@ -53,63 +90,71 @@ function initImageZoom() {
 
   const modalImg = modal.querySelector('img');
   const closeBtn = modal.querySelector('.img-modal-close');
+  let opener = null;
 
-  const openModal = (src, alt) => {
-    modalImg.src = src;
-    modalImg.alt = alt || '';
+  const open = (img, trigger) => {
+    opener = trigger;
+    modalImg.src = img.currentSrc || img.src;
+    modalImg.alt = img.alt || '';
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
+    closeBtn.focus();
   };
 
-  const closeModal = () => {
+  const close = () => {
     modal.classList.remove('active');
     document.body.style.overflow = '';
+    if (opener) opener.focus();
   };
 
-  // Wrap each image and add zoom icon
-  contentImages.forEach((img) => {
-    const wrapper = document.createElement('div');
+  images.forEach((img) => {
+    const wrapper = document.createElement('span');
     wrapper.className = 'content-img-wrapper';
-    
-    const zoomBtn = document.createElement('span');
-    zoomBtn.className = 'content-img-zoom';
-    zoomBtn.innerHTML = `
-      <svg viewBox="0 0 24 24">
-        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
-        <line x1="16" y1="16" x2="21" y2="21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <line x1="8" y1="11" x2="14" y2="11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-        <line x1="11" y1="8" x2="11" y2="14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-    `;
+
+    const zoom = document.createElement('button');
+    zoom.type = 'button';
+    zoom.className = 'content-img-zoom';
+    zoom.setAttribute('aria-label', `Enlarge image${img.alt ? `: ${img.alt}` : ''}`);
+    zoom.innerHTML = `
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="m16 16 5 5M8 11h6M11 8v6"/>
+      </svg>`;
 
     img.parentNode.insertBefore(wrapper, img);
     wrapper.appendChild(img);
-    wrapper.appendChild(zoomBtn);
+    wrapper.appendChild(zoom);
 
-    const handleOpen = (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      openModal(img.src, img.alt);
-    };
-    
-    // Stop clicks on wrapper from bubbling to parent anchor
     wrapper.addEventListener('click', (e) => {
       e.preventDefault();
       e.stopPropagation();
+      open(img, zoom);
     });
-    
-    img.addEventListener('click', handleOpen);
-    zoomBtn.addEventListener('click', handleOpen);
   });
 
-  // Close modal events
-  closeBtn.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e) => {
-    if (e.target === modal) closeModal();
-  });
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', (e) => { if (e.target === modal) close(); });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('active')) {
-      closeModal();
-    }
+    if (e.key === 'Escape' && modal.classList.contains('active')) close();
   });
 }
+
+// Sticky header: publish its real height so anchor jumps and the sticky
+// skills board clear it at every width.
+function initHeaderHeight() {
+  const header = document.querySelector('.site-header');
+  if (!header) return;
+  const set = () => {
+    document.documentElement.style.setProperty('--header-h', `${header.offsetHeight}px`);
+  };
+  set();
+  if ('ResizeObserver' in window) new ResizeObserver(set).observe(header);
+  else window.addEventListener('resize', set);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initHeaderHeight();
+  initThemeToggle();
+  initRouteMap();
+  initCopyButtons();
+  initImageZoom();
+});

@@ -1,12 +1,14 @@
 {{ define "main" }}
-<article>
-  <header class="page-header">
-    <h1 class="page-title">{{ .Title }}</h1>
-    {{ $dateMachine := .Date | time.Format "2006-01-02T15:04:05-07:00" }}
-    {{ $dateHuman := .Date | time.Format "January 2, 2006" }}
-    <time class="page-date" datetime="{{ $dateMachine }}">{{ $dateHuman }}</time>
+<article class="article">
+  <header class="article-head wrap-narrow">
+    <a class="back-link" href="{{ with .Parent }}{{ .RelPermalink }}{{ else }}/{{ end }}">{{ partial "arrow.html" "left" }} {{ with .Parent }}{{ .Title }}{{ else }}Home{{ end }}</a>
+    <h1 class="article-title">{{ .Title }}</h1>
+    <p class="article-meta">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      · {{ .ReadingTime }} min read
+    </p>
   </header>
-  <div class="content">
+  <div class="prose wrap-narrow">
     {{ .Content }}
   </div>
   {{ partial "terms.html" (dict "taxonomy" "tags" "page" .) }}

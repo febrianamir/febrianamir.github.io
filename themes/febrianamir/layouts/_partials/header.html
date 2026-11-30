@@ -1,21 +1,21 @@
-<header class="header">
-  {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
-  <button id="header-theme-toggle" aria-label="Toggle Dark Mode">
-    <svg class="theme-icon-sun" viewBox="0 0 24 24" width="24" height="24">
-      <circle cx="12" cy="12" r="5" fill="currentColor"/>
-      <g stroke="currentColor" stroke-width="2" stroke-linecap="round">
-        <line x1="12" y1="1" x2="12" y2="3"/>
-        <line x1="12" y1="21" x2="12" y2="23"/>
-        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
-        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
-        <line x1="1" y1="12" x2="3" y2="12"/>
-        <line x1="21" y1="12" x2="23" y2="12"/>
-        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
-        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
-      </g>
-    </svg>
-    <svg class="theme-icon-moon" viewBox="0 0 24 24" width="24" height="24">
-      <path d="M21 12.79A9 9 0 1111.21 3a7 7 0 109.79 9.79z" fill="currentColor"/>
-    </svg>
-  </button>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="/" {{ if .IsHome }}aria-current="page"{{ end }}>
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <path d="M3 22 H11 L19 10 H29" class="brand-line"/>
+        <circle cx="19" cy="10" r="5" class="brand-stop"/>
+      </svg>
+      <span>Febrian Amir</span>
+    </a>
+    {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to night map">
+      <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="4.5"/>
+        <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>
+      </svg>
+      <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>
+      </svg>
+    </button>
+  </div>
 </header>

@@ -1,9 +1,261 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="hero-content">
-    <h1 class="hero-title">{{ site.Title }}</h1>
-    <p class="hero-subtitle">{{ site.Params.description }}</p>
+{{- $p := site.Data.profile }}
+{{- $wa := printf "https://wa.me/%s?text=%s" $p.whatsapp (urlquery $p.whatsappMessage) }}
+
+<section class="hero" aria-labelledby="hero-name">
+  <div class="hero-copy">
+    <h1 class="hero-name" id="hero-name">Febrian Amir</h1>
+    <p class="hero-offer">Software engineer who ships whole products.</p>
+    <p class="hero-lede">4+ years building the Go and JavaScript systems behind auctions, marketplaces and payments in Indonesia. Open to a full-time role, and taking freelance projects.</p>
+
+    <div class="signboards">
+      <a class="signboard" data-line="career" href="{{ $p.cv }}" download>
+        <span class="line-bullet" data-line="career" aria-hidden="true">C</span>
+        <span class="signboard-text">
+          <span class="signboard-label">Hiring?</span>
+          <span class="signboard-action">Download CV</span>
+        </span>
+        <span class="signboard-arrow">{{ partial "arrow.html" "down" }}</span>
+      </a>
+      <a class="signboard" data-line="freelance" href="{{ $wa }}" rel="noopener">
+        <span class="line-bullet" data-line="freelance" aria-hidden="true">F</span>
+        <span class="signboard-text">
+          <span class="signboard-label">Need something built?</span>
+          <span class="signboard-action">Start a project</span>
+        </span>
+        <span class="signboard-arrow">{{ partial "arrow.html" "right" }}</span>
+      </a>
+    </div>
+    <p class="hero-alt">Projects start on WhatsApp. Prefer email? <a href="mailto:{{ $p.email }}">{{ $p.email }}</a></p>
+  </div>
+
+  <div class="hero-map">
+    {{ partial "route-map.html" . }}
   </div>
 </section>
-<div class="content">{{ .Content }}</div>
+
+<section class="section" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="work-title">Work</h2>
+      <p>A product I built and launched on my own, and the production platforms I built and maintained at work.</p>
+    </header>
+
+    <article class="feature" id="bikinincv" aria-labelledby="bikinincv-title">
+      <div class="feature-copy">
+        <h3 class="line-title" id="bikinincv-title">
+          <span class="line-bullet" data-line="product" aria-hidden="true">P</span>
+          BikininCV
+        </h3>
+        <p class="feature-meta">Own product · Launched 2026 · Free to use</p>
+        <p class="feature-text">A CV builder that runs entirely in the browser. Pick a template, fill in your details and download a PDF. No account, and your data stays on your device.</p>
+
+        <ol class="mini-line" data-line="product" aria-label="How BikininCV works">
+          <li>Pick one of 5 templates</li>
+          <li>Fill in your details</li>
+          <li>Download the PDF</li>
+        </ol>
+
+        <p class="feature-note">I designed, built and shipped it end to end. It is the kind of complete product I build for clients.</p>
+        <a class="text-action" href="/tools/bikinincv/">Open BikininCV {{ partial "arrow.html" "right" }}</a>
+      </div>
+
+      <a class="template-stack" href="/tools/bikinincv/" aria-label="Open BikininCV">
+        {{- range $i, $f := slice "001" "005" "002" }}
+        {{ partial "img.html" (dict "src" (printf "images/bikinincv/%s.webp" $f) "alt" "" "sizes" "(min-width: 960px) 300px, 55vw" "widths" (slice 360 600) "class" (printf "template-sheet sheet-%d" $i)) }}
+        {{- end }}
+      </a>
+    </article>
+
+    <div class="platforms">
+      <h3 class="line-title">
+        <span class="line-bullet" data-line="career" aria-hidden="true">C</span>
+        Production platforms
+      </h3>
+      <ol class="stops" data-line="career">
+        {{- range site.Data.projects }}
+        <li class="stop project" id="project-{{ .id }}">
+          <a class="project-shot" href="{{ .url }}" rel="noopener" tabindex="-1" aria-hidden="true">
+            {{ partial "img.html" (dict "src" .image "alt" "" "sizes" "(min-width: 960px) 520px, 90vw" "widths" (slice 600 1040 1400)) }}
+          </a>
+          <div class="project-copy">
+            <h4 class="stop-title">{{ .name }}</h4>
+            <p class="stop-meta">{{ .kind }} · Work project</p>
+            <p>{{ .summary }}</p>
+            <a class="text-action" href="{{ .url }}" rel="noopener">Visit {{ .host }} {{ partial "arrow.html" "out" }}</a>
+          </div>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section section-services" id="services" aria-labelledby="services-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 class="line-title" id="services-title">
+        <span class="line-bullet" data-line="freelance" aria-hidden="true">F</span>
+        Hire me to build it
+      </h2>
+      <p>I take on two kinds of freelance work, and give them the same care as the production systems above.</p>
+    </header>
+
+    <div class="offers" data-line="freelance">
+      <article class="offer">
+        <h3 class="stop-title">Web apps &amp; MVPs</h3>
+        <p>Your idea taken to a working, deployed product: interface, backend, database and launch. BikininCV is one I built and shipped this way.</p>
+        <p class="offer-fit"><strong>Good fit:</strong> founders testing an idea, and businesses moving a process off spreadsheets into a real tool.</p>
+      </article>
+      <article class="offer">
+        <h3 class="stop-title">Backend &amp; APIs</h3>
+        <p>APIs and services for a product you already run: Go or Node.js, SQL and NoSQL data models, Kafka and Redis workers, payment gateways and ERP integrations.</p>
+        <p class="offer-fit"><strong>Good fit:</strong> teams that need a backend built, extended, or moved to a faster stack, like Laravel to Go.</p>
+      </article>
+    </div>
+
+    <div class="process">
+      <h3 class="process-title">How a project runs</h3>
+      <ol class="stops stops-compact" data-line="freelance">
+        <li class="stop">
+          <h4 class="stop-title">Message me</h4>
+          <p>A few lines on WhatsApp or email about what you need is enough to start.</p>
+        </li>
+        <li class="stop">
+          <h4 class="stop-title">Agree the scope</h4>
+          <p>We settle what ships first, the timeline, and how you will see progress.</p>
+        </li>
+        <li class="stop">
+          <h4 class="stop-title">Build and hand over</h4>
+          <p>I build in small steps you can try, then deploy and hand over the code and access.</p>
+        </li>
+      </ol>
+      <div class="process-cta">
+        <a class="signboard signboard-compact" data-line="freelance" href="{{ $wa }}" rel="noopener">
+          <span class="signboard-text"><span class="signboard-action">Message me on WhatsApp</span></span>
+          <span class="signboard-arrow">{{ partial "arrow.html" "right" }}</span>
+        </a>
+        <p>Or email <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>. I reply in English or Bahasa Indonesia.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="experience" aria-labelledby="experience-title">
+  <div class="wrap experience">
+    <div class="experience-main">
+      <header class="section-head">
+        <h2 class="line-title" id="experience-title">
+          <span class="line-bullet" data-line="career" aria-hidden="true">C</span>
+          Experience
+        </h2>
+        <p>4+ years across backend and frontend, all of it shipped to production.</p>
+      </header>
+
+      <ol class="stops" data-line="career">
+        {{- range $p.experience }}
+        <li class="stop job" id="job-{{ .id }}">
+          <h3 class="stop-title">{{ .role }}</h3>
+          <p class="stop-meta">{{ .company }} · <time>{{ .start }}</time> – <time>{{ .end }}</time></p>
+          <ul class="job-points">
+            {{- range .points }}<li>{{ . }}</li>{{ end }}
+          </ul>
+        </li>
+        {{- end }}
+        {{- range $p.education }}
+        <li class="stop stop-minor">
+          <h3 class="stop-title">{{ .school }}</h3>
+          <p class="stop-meta">{{ .when }}</p>
+          <p>{{ .detail }}</p>
+        </li>
+        {{- end }}
+      </ol>
+    </div>
+
+    <aside class="board" aria-labelledby="skills-title">
+      <h3 class="board-title" id="skills-title">Skills</h3>
+      <dl class="board-rows">
+        {{- range $p.skills }}
+        <div class="board-row">
+          <dt>{{ .group }}</dt>
+          <dd>{{ delimit .items ", " }}</dd>
+        </div>
+        {{- end }}
+        <div class="board-row">
+          <dt>Spoken</dt>
+          <dd>{{ range $i, $l := $p.languages }}{{ if $i }}, {{ end }}{{ $l.name }} <span class="board-note">({{ lower $l.level }})</span>{{ end }}</dd>
+        </div>
+      </dl>
+      <a class="text-action" href="{{ $p.cv }}" download>Download the full CV (PDF) {{ partial "arrow.html" "down" }}</a>
+    </aside>
+  </div>
+</section>
+
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- with $posts }}
+<section class="section" id="writing" aria-labelledby="writing-title">
+  <div class="wrap">
+    <header class="section-head">
+      <h2 id="writing-title">Writing</h2>
+      <p>Notes on building things, and on how I work.</p>
+    </header>
+    <ol class="post-list">
+      {{- range first 3 . }}
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2006" }}</time>
+          <span>{{ .LinkTitle }}</span>
+        </a>
+      </li>
+      {{- end }}
+    </ol>
+    {{- if gt (len .) 3 }}
+    <a class="text-action" href="/posts/">All posts {{ partial "arrow.html" "right" }}</a>
+    {{- end }}
+  </div>
+</section>
+{{- end }}
+
+<section class="terminus" id="contact" aria-labelledby="contact-title">
+  <div class="wrap terminus-inner">
+    <div class="terminus-head">
+      {{ partial "img.html" (dict "src" "images/avatar.jpg" "alt" "Portrait of Febrian Amir" "sizes" "120px" "widths" (slice 240) "class" "terminus-portrait") }}
+      <div>
+        <h2 id="contact-title"><span class="now-badge">Now</span> Open to work. Taking projects.</h2>
+      </div>
+    </div>
+
+    <div class="terminus-cols">
+      <div class="terminus-col" data-line="career">
+        <h3 class="line-title">
+          <span class="line-bullet" data-line="career" aria-hidden="true">C</span>
+          Hiring
+        </h3>
+        <p>Download my CV, or reach me by email or LinkedIn.</p>
+        <ul class="contact-list">
+          <li><a href="{{ $p.cv }}" download>Download CV (PDF)</a></li>
+          <li>
+            <a href="mailto:{{ $p.email }}">{{ $p.email }}</a>
+            <button class="copy-btn" type="button" data-copy="{{ $p.email }}">Copy</button>
+          </li>
+          <li><a href="{{ $p.linkedin }}" rel="me noopener">LinkedIn</a></li>
+          <li><a href="{{ $p.github }}" rel="me noopener">GitHub</a></li>
+        </ul>
+      </div>
+      <div class="terminus-col" data-line="freelance">
+        <h3 class="line-title">
+          <span class="line-bullet" data-line="freelance" aria-hidden="true">F</span>
+          Projects
+        </h3>
+        <p>Tell me what you want built. WhatsApp is fastest.</p>
+        <ul class="contact-list">
+          <li><a href="{{ $wa }}" rel="noopener">WhatsApp {{ $p.whatsappDisplay }}</a></li>
+          <li>
+            <a href="mailto:{{ $p.email }}?subject=Project%20enquiry">Email about a project</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
 {{ end }}

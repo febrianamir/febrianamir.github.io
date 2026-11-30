@@ -1,0 +1,688 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T00:57:38+00:00",
+  "title": "Design System: Febrian Amir",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Enamel Ground",
+        "canonical": "#f7f7f4",
+        "tonalRamp": [
+          "oklch(15% 0.001 106)",
+          "oklch(26% 0.001 106)",
+          "oklch(38% 0.001 106)",
+          "oklch(49% 0.001 106)",
+          "oklch(61% 0.002 106)",
+          "oklch(72% 0.002 106)",
+          "oklch(84% 0.003 106)",
+          "oklch(95% 0.004 106)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "White Panel",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Sign Ink",
+        "canonical": "#16181d",
+        "tonalRamp": [
+          "oklch(15% 0.009 268)",
+          "oklch(26% 0.009 268)",
+          "oklch(38% 0.008 268)",
+          "oklch(49% 0.006 268)",
+          "oklch(61% 0.004 268)",
+          "oklch(72% 0.002 268)",
+          "oklch(84% 0.002 268)",
+          "oklch(95% 0.002 268)"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Secondary Ink",
+        "canonical": "#434852",
+        "tonalRamp": [
+          "oklch(15% 0.011 264)",
+          "oklch(26% 0.014 264)",
+          "oklch(38% 0.017 264)",
+          "oklch(49% 0.015 264)",
+          "oklch(61% 0.012 264)",
+          "oklch(72% 0.009 264)",
+          "oklch(84% 0.005 264)",
+          "oklch(95% 0.003 264)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Timetable Grey",
+        "canonical": "#5f6570",
+        "tonalRamp": [
+          "oklch(15% 0.008 263)",
+          "oklch(26% 0.012 263)",
+          "oklch(38% 0.015 263)",
+          "oklch(49% 0.019 263)",
+          "oklch(61% 0.016 263)",
+          "oklch(72% 0.012 263)",
+          "oklch(84% 0.009 263)",
+          "oklch(95% 0.005 263)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "canonical": "#dcddd8",
+        "tonalRamp": [
+          "oklch(15% 0.001 116)",
+          "oklch(26% 0.001 116)",
+          "oklch(38% 0.001 116)",
+          "oklch(49% 0.002 116)",
+          "oklch(61% 0.004 116)",
+          "oklch(72% 0.005 116)",
+          "oklch(84% 0.006 116)",
+          "oklch(95% 0.006 116)"
+        ]
+      },
+      "sign": {
+        "role": "neutral",
+        "displayName": "Enamel Sign",
+        "canonical": "#16181d",
+        "tonalRamp": [
+          "oklch(15% 0.009 268)",
+          "oklch(26% 0.009 268)",
+          "oklch(38% 0.008 268)",
+          "oklch(49% 0.006 268)",
+          "oklch(61% 0.004 268)",
+          "oklch(72% 0.002 268)",
+          "oklch(84% 0.002 268)",
+          "oklch(95% 0.002 268)"
+        ]
+      },
+      "sign-ink": {
+        "role": "neutral",
+        "displayName": "Sign Ink (on sign)",
+        "canonical": "#f4f5f2",
+        "tonalRamp": [
+          "oklch(15% 0.001 122)",
+          "oklch(26% 0.001 122)",
+          "oklch(38% 0.001 122)",
+          "oklch(49% 0.001 122)",
+          "oklch(61% 0.002 122)",
+          "oklch(72% 0.002 122)",
+          "oklch(84% 0.003 122)",
+          "oklch(95% 0.004 122)"
+        ]
+      },
+      "sign-muted": {
+        "role": "neutral",
+        "displayName": "Sign Muted",
+        "canonical": "#a9aeb6",
+        "tonalRamp": [
+          "oklch(15% 0.002 260)",
+          "oklch(26% 0.003 260)",
+          "oklch(38% 0.005 260)",
+          "oklch(49% 0.008 260)",
+          "oklch(61% 0.010 260)",
+          "oklch(72% 0.012 260)",
+          "oklch(84% 0.011 260)",
+          "oklch(95% 0.009 260)"
+        ]
+      },
+      "sign-rule": {
+        "role": "neutral",
+        "displayName": "Sign Rule",
+        "canonical": "#31353d",
+        "tonalRamp": [
+          "oklch(15% 0.011 264)",
+          "oklch(26% 0.014 264)",
+          "oklch(38% 0.014 264)",
+          "oklch(49% 0.011 264)",
+          "oklch(61% 0.008 264)",
+          "oklch(72% 0.006 264)",
+          "oklch(84% 0.003 264)",
+          "oklch(95% 0.002 264)"
+        ]
+      },
+      "career-red": {
+        "role": "primary",
+        "displayName": "Career Red",
+        "canonical": "#d22f29",
+        "tonalRamp": [
+          "oklch(15% 0.067 28)",
+          "oklch(26% 0.104 28)",
+          "oklch(38% 0.140 28)",
+          "oklch(49% 0.177 28)",
+          "oklch(61% 0.187 28)",
+          "oklch(72% 0.150 28)",
+          "oklch(84% 0.114 28)",
+          "oklch(95% 0.077 28)"
+        ]
+      },
+      "freelance-blue": {
+        "role": "primary",
+        "displayName": "Freelance Blue",
+        "canonical": "#1c5ab3",
+        "tonalRamp": [
+          "oklch(15% 0.073 258)",
+          "oklch(26% 0.101 258)",
+          "oklch(38% 0.129 258)",
+          "oklch(49% 0.152 258)",
+          "oklch(61% 0.124 258)",
+          "oklch(72% 0.095 258)",
+          "oklch(84% 0.067 258)",
+          "oklch(95% 0.039 258)"
+        ]
+      },
+      "product-green": {
+        "role": "secondary",
+        "displayName": "Product Green",
+        "canonical": "#1e7d47",
+        "tonalRamp": [
+          "oklch(15% 0.049 153)",
+          "oklch(26% 0.071 153)",
+          "oklch(38% 0.093 153)",
+          "oklch(49% 0.115 153)",
+          "oklch(61% 0.104 153)",
+          "oklch(72% 0.082 153)",
+          "oklch(84% 0.060 153)",
+          "oklch(95% 0.038 153)"
+        ]
+      },
+      "signal-yellow": {
+        "role": "tertiary",
+        "displayName": "Signal Yellow",
+        "canonical": "#f6b900",
+        "tonalRamp": [
+          "oklch(15% 0.025 85)",
+          "oklch(26% 0.025 85)",
+          "oklch(38% 0.050 85)",
+          "oklch(49% 0.080 85)",
+          "oklch(61% 0.111 85)",
+          "oklch(72% 0.142 85)",
+          "oklch(84% 0.164 85)",
+          "oklch(95% 0.133 85)"
+        ]
+      },
+      "on-line": {
+        "role": "neutral",
+        "displayName": "On-line",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(26% 0.000 90)",
+          "oklch(38% 0.000 90)",
+          "oklch(49% 0.000 90)",
+          "oklch(61% 0.000 90)",
+          "oklch(72% 0.000 90)",
+          "oklch(84% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "focus": {
+        "role": "primary",
+        "displayName": "Focus Blue",
+        "canonical": "#1c5ab3",
+        "tonalRamp": [
+          "oklch(15% 0.073 258)",
+          "oklch(26% 0.101 258)",
+          "oklch(38% 0.129 258)",
+          "oklch(49% 0.152 258)",
+          "oklch(61% 0.124 258)",
+          "oklch(72% 0.095 258)",
+          "oklch(84% 0.067 258)",
+          "oklch(95% 0.039 258)"
+        ]
+      },
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Enamel Ground",
+        "canonical": "#0f1318",
+        "tonalRamp": [
+          "oklch(15% 0.011 254)",
+          "oklch(26% 0.011 254)",
+          "oklch(38% 0.008 254)",
+          "oklch(49% 0.006 254)",
+          "oklch(61% 0.004 254)",
+          "oklch(72% 0.002 254)",
+          "oklch(84% 0.002 254)",
+          "oklch(95% 0.002 254)"
+        ],
+        "dayToken": "ground"
+      },
+      "night-panel": {
+        "role": "neutral",
+        "displayName": "Night White Panel",
+        "canonical": "#171c23",
+        "tonalRamp": [
+          "oklch(15% 0.014 257)",
+          "oklch(26% 0.015 257)",
+          "oklch(38% 0.012 257)",
+          "oklch(49% 0.009 257)",
+          "oklch(61% 0.006 257)",
+          "oklch(72% 0.003 257)",
+          "oklch(84% 0.002 257)",
+          "oklch(95% 0.002 257)"
+        ],
+        "dayToken": "panel"
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Sign Ink",
+        "canonical": "#eef0f3",
+        "tonalRamp": [
+          "oklch(15% 0.001 258)",
+          "oklch(26% 0.001 258)",
+          "oklch(38% 0.001 258)",
+          "oklch(49% 0.001 258)",
+          "oklch(61% 0.002 258)",
+          "oklch(72% 0.003 258)",
+          "oklch(84% 0.004 258)",
+          "oklch(95% 0.005 258)"
+        ],
+        "dayToken": "ink"
+      },
+      "night-ink-2": {
+        "role": "neutral",
+        "displayName": "Night Secondary Ink",
+        "canonical": "#c4c9d1",
+        "tonalRamp": [
+          "oklch(15% 0.002 260)",
+          "oklch(26% 0.002 260)",
+          "oklch(38% 0.003 260)",
+          "oklch(49% 0.006 260)",
+          "oklch(61% 0.008 260)",
+          "oklch(72% 0.010 260)",
+          "oklch(84% 0.012 260)",
+          "oklch(95% 0.010 260)"
+        ],
+        "dayToken": "ink-2"
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Timetable Grey",
+        "canonical": "#98a0ab",
+        "tonalRamp": [
+          "oklch(15% 0.003 256)",
+          "oklch(26% 0.006 256)",
+          "oklch(38% 0.009 256)",
+          "oklch(49% 0.012 256)",
+          "oklch(61% 0.016 256)",
+          "oklch(72% 0.018 256)",
+          "oklch(84% 0.015 256)",
+          "oklch(95% 0.011 256)"
+        ],
+        "dayToken": "muted"
+      },
+      "night-rule": {
+        "role": "neutral",
+        "displayName": "Night Rule",
+        "canonical": "#2a313b",
+        "tonalRamp": [
+          "oklch(15% 0.015 257)",
+          "oklch(26% 0.019 257)",
+          "oklch(38% 0.018 257)",
+          "oklch(49% 0.015 257)",
+          "oklch(61% 0.011 257)",
+          "oklch(72% 0.007 257)",
+          "oklch(84% 0.003 257)",
+          "oklch(95% 0.003 257)"
+        ],
+        "dayToken": "rule"
+      },
+      "night-sign": {
+        "role": "neutral",
+        "displayName": "Night Enamel Sign",
+        "canonical": "#1b2129",
+        "tonalRamp": [
+          "oklch(15% 0.015 256)",
+          "oklch(26% 0.017 256)",
+          "oklch(38% 0.014 256)",
+          "oklch(49% 0.011 256)",
+          "oklch(61% 0.007 256)",
+          "oklch(72% 0.004 256)",
+          "oklch(84% 0.003 256)",
+          "oklch(95% 0.003 256)"
+        ],
+        "dayToken": "sign"
+      },
+      "night-sign-rule": {
+        "role": "neutral",
+        "displayName": "Night Sign Rule",
+        "canonical": "#313944",
+        "tonalRamp": [
+          "oklch(15% 0.015 256)",
+          "oklch(26% 0.019 256)",
+          "oklch(38% 0.021 256)",
+          "oklch(49% 0.017 256)",
+          "oklch(61% 0.013 256)",
+          "oklch(72% 0.009 256)",
+          "oklch(84% 0.005 256)",
+          "oklch(95% 0.003 256)"
+        ],
+        "dayToken": "sign-rule"
+      },
+      "night-career-red": {
+        "role": "primary",
+        "displayName": "Night Career Red",
+        "canonical": "#ff5d52",
+        "tonalRamp": [
+          "oklch(15% 0.030 27)",
+          "oklch(26% 0.063 27)",
+          "oklch(38% 0.100 27)",
+          "oklch(49% 0.136 27)",
+          "oklch(61% 0.173 27)",
+          "oklch(72% 0.189 27)",
+          "oklch(84% 0.153 27)",
+          "oklch(95% 0.116 27)"
+        ],
+        "dayToken": "career-red"
+      },
+      "night-freelance-blue": {
+        "role": "primary",
+        "displayName": "Night Freelance Blue",
+        "canonical": "#5e9dff",
+        "tonalRamp": [
+          "oklch(15% 0.024 259)",
+          "oklch(26% 0.048 259)",
+          "oklch(38% 0.077 259)",
+          "oklch(49% 0.106 259)",
+          "oklch(61% 0.135 259)",
+          "oklch(72% 0.153 259)",
+          "oklch(84% 0.124 259)",
+          "oklch(95% 0.095 259)"
+        ],
+        "dayToken": "freelance-blue"
+      },
+      "night-product-green": {
+        "role": "secondary",
+        "displayName": "Night Product Green",
+        "canonical": "#3fc276",
+        "tonalRamp": [
+          "oklch(15% 0.024 154)",
+          "oklch(26% 0.042 154)",
+          "oklch(38% 0.071 154)",
+          "oklch(49% 0.100 154)",
+          "oklch(61% 0.129 154)",
+          "oklch(72% 0.158 154)",
+          "oklch(84% 0.130 154)",
+          "oklch(95% 0.101 154)"
+        ],
+        "dayToken": "product-green"
+      },
+      "night-signal-yellow": {
+        "role": "tertiary",
+        "displayName": "Night Signal Yellow",
+        "canonical": "#ffc71c",
+        "tonalRamp": [
+          "oklch(15% 0.026 87)",
+          "oklch(26% 0.026 87)",
+          "oklch(38% 0.040 87)",
+          "oklch(49% 0.071 87)",
+          "oklch(61% 0.103 87)",
+          "oklch(72% 0.134 87)",
+          "oklch(84% 0.165 87)",
+          "oklch(95% 0.145 87)"
+        ],
+        "dayToken": "signal-yellow"
+      },
+      "night-on-line": {
+        "role": "neutral",
+        "displayName": "Night On-line",
+        "canonical": "#0f1318",
+        "tonalRamp": [
+          "oklch(15% 0.011 254)",
+          "oklch(26% 0.011 254)",
+          "oklch(38% 0.008 254)",
+          "oklch(49% 0.006 254)",
+          "oklch(61% 0.004 254)",
+          "oklch(72% 0.002 254)",
+          "oklch(84% 0.002 254)",
+          "oklch(95% 0.002 254)"
+        ],
+        "dayToken": "on-line"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero name only, uppercase. Page titles and the terminus headline reuse the treatment at smaller clamps."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles, sentence case."
+      },
+      "offer": {
+        "displayName": "Offer",
+        "purpose": "The one-sentence offer under the hero name."
+      },
+      "title": {
+        "displayName": "Station Title",
+        "purpose": "Titles of items in route lists."
+      },
+      "sign-action": {
+        "displayName": "Sign Action",
+        "purpose": "The verb on a signboard plate."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Default reading text."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Section intros and feature text, in ink-2."
+      },
+      "prose": {
+        "displayName": "Prose",
+        "purpose": "Article body in a 720px column."
+      },
+      "meta": {
+        "displayName": "Meta",
+        "purpose": "Dates, companies, sublabels, footer, in muted."
+      },
+      "board-label": {
+        "displayName": "Board Label",
+        "purpose": "Uppercase row labels on the skills departure board only."
+      },
+      "code": {
+        "displayName": "Code",
+        "purpose": "Inline and block code in articles."
+      }
+    },
+    "shadows": [
+      {
+        "name": "paper-lift",
+        "value": "0 18px 40px -18px rgb(22 24 29 / 0.35)",
+        "night": "0 18px 40px -18px rgb(0 0 0 / 0.7)",
+        "purpose": "Under stacked CV template sheets at rest and project screenshots on hover. Never on enamel surfaces."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Exponential ease-out for the route draw, signboard press, sheet fan-out and screenshot lift."
+      },
+      {
+        "name": "route-draw",
+        "value": "1.5s ease-out, delays 0.15s product, 0.3s freelance, 0.45s career, 0.95s career branch",
+        "purpose": "The single authored entrance: route lines draw toward Now. Disabled under reduced motion."
+      },
+      {
+        "name": "line-isolate",
+        "value": "opacity 0.25s ease to 0.14",
+        "purpose": "Hover or focus on a line key or station dims all other lines."
+      },
+      {
+        "name": "state",
+        "value": "0.15s ease",
+        "purpose": "Border, background and underline state changes on links, keys, toggles and buttons."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "map-portrait",
+        "value": "680px",
+        "purpose": "Swap to the portrait route map; offers, mini-line and terminus go vertical/single column."
+      },
+      {
+        "name": "nav-wrap",
+        "value": "820px",
+        "purpose": "Header nav wraps onto its own row."
+      },
+      {
+        "name": "single-column",
+        "value": "959px",
+        "purpose": "Feature, projects, experience and process collapse to one column."
+      },
+      {
+        "name": "hero-stack",
+        "value": "1023px",
+        "purpose": "Hero stacks copy above the map."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Signboard (Career)",
+      "kind": "button",
+      "refersTo": "signboard-career",
+      "description": "Full red line plate for the hiring action.",
+      "html": "<a class=\"ds-signboard ds-career\" href=\"#\"><span class=\"ds-bullet\">C</span><span class=\"ds-sb-text\"><span class=\"ds-sb-label\">Hiring?</span><span class=\"ds-sb-action\">Download CV</span></span><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 4v14M6 12l6 6 6-6\"/></svg></a>",
+      "css": ".ds-signboard{--l:var(--career,#d22f29);display:flex;align-items:center;gap:14px;max-width:440px;padding:12px 18px 12px 14px;border-radius:8px;background:var(--l);color:var(--on-line,#fff);text-decoration:none;font-family:var(--font-text,Barlow,sans-serif);transition:background-color .18s ease,transform .18s cubic-bezier(.16,1,.3,1)}.ds-freelance{--l:var(--freelance,#1c5ab3)}.ds-signboard:hover{background:color-mix(in srgb,var(--l) 84%,#16181d)}.ds-signboard:active{transform:translateY(1px)}.ds-signboard:focus-visible{outline:3px solid var(--focus,#1c5ab3);outline-offset:3px}.ds-bullet{display:inline-grid;place-items:center;flex:none;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--on-line,#fff);color:var(--l);font:700 1.0625rem/1 var(--font-sign,'Barlow Condensed',sans-serif)}.ds-sb-text{display:grid;flex:1}.ds-sb-label{font-size:.9375rem;line-height:1.3;opacity:.85}.ds-sb-action{font:700 1.625rem/1.1 var(--font-sign,'Barlow Condensed',sans-serif)}.ds-arrow{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Signboard (Freelance)",
+      "kind": "button",
+      "refersTo": "signboard-freelance",
+      "description": "Full blue line plate for the client action.",
+      "html": "<a class=\"ds-signboard ds-freelance\" href=\"#\"><span class=\"ds-bullet\">F</span><span class=\"ds-sb-text\"><span class=\"ds-sb-label\">Need something built?</span><span class=\"ds-sb-action\">Start a project</span></span><svg class=\"ds-arrow\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h14M12 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-signboard{--l:var(--career,#d22f29);display:flex;align-items:center;gap:14px;max-width:440px;padding:12px 18px 12px 14px;border-radius:8px;background:var(--l);color:var(--on-line,#fff);text-decoration:none;font-family:var(--font-text,Barlow,sans-serif);transition:background-color .18s ease}.ds-freelance{--l:var(--freelance,#1c5ab3)}.ds-signboard:hover{background:color-mix(in srgb,var(--l) 84%,#16181d)}.ds-signboard:focus-visible{outline:3px solid var(--focus,#1c5ab3);outline-offset:3px}.ds-bullet{display:inline-grid;place-items:center;flex:none;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--on-line,#fff);color:var(--l);font:700 1.0625rem/1 var(--font-sign,'Barlow Condensed',sans-serif)}.ds-sb-text{display:grid;flex:1}.ds-sb-label{font-size:.9375rem;line-height:1.3;opacity:.85}.ds-sb-action{font:700 1.625rem/1.1 var(--font-sign,'Barlow Condensed',sans-serif)}.ds-arrow{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Text Action",
+      "kind": "custom",
+      "refersTo": "text-action",
+      "description": "Inline action link underlined in its line colour, with the authored arrow.",
+      "html": "<a class=\"ds-text-action\" href=\"#\">Open BikininCV <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h14M12 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-text-action{--l:var(--product,#1e7d47);color:var(--ink,#16181d);font:600 1.0625rem/1.6 var(--font-text,Barlow,sans-serif);text-decoration:underline;text-decoration-color:var(--l);text-decoration-thickness:2px;text-underline-offset:.3em}.ds-text-action:hover{text-decoration-thickness:3px}.ds-text-action:focus-visible{outline:3px solid var(--focus,#1c5ab3);outline-offset:3px;border-radius:4px}.ds-text-action svg{display:inline-block;width:1em;height:1em;vertical-align:-.14em;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Line Key",
+      "kind": "chip",
+      "refersTo": "line-key",
+      "description": "Legend pill under the route map; hover or focus isolates its line.",
+      "html": "<div class=\"ds-keys\"><a class=\"ds-key\" href=\"#\" style=\"--l:var(--career,#d22f29)\"><span class=\"ds-kb\">C</span>Career line</a><a class=\"ds-key\" href=\"#\" style=\"--l:var(--freelance,#1c5ab3)\"><span class=\"ds-kb\">F</span>Freelance line</a><a class=\"ds-key\" href=\"#\" style=\"--l:var(--product,#1e7d47)\"><span class=\"ds-kb\">P</span>Product line</a></div>",
+      "css": ".ds-keys{display:flex;flex-wrap:wrap;gap:8px}.ds-key{display:flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border:1.5px solid var(--rule,#dcddd8);border-radius:999px;background:var(--panel,#fff);color:var(--ink,#16181d);font:600 1.0625rem/1.2 var(--font-sign,'Barlow Condensed',sans-serif);text-decoration:none;transition:border-color .15s ease}.ds-key:hover,.ds-key:focus-visible{border-color:var(--ink,#16181d);outline:none}.ds-kb{display:inline-grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:var(--l);color:var(--on-line,#fff);font-weight:700;line-height:1}"
+    },
+    {
+      "name": "Sign Strip Navigation",
+      "kind": "nav",
+      "refersTo": "sign-strip",
+      "description": "Near-black enamel header with brand route mark and plain links.",
+      "html": "<nav class=\"ds-strip\"><a class=\"ds-brand\" href=\"#\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\"><path d=\"M3 22 H11 L19 10 H29\" fill=\"none\" stroke=\"#d22f29\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"19\" cy=\"10\" r=\"5\" fill=\"#f4f5f2\" stroke=\"#16181d\" stroke-width=\"2.5\"/></svg>Febrian Amir</a><a class=\"ds-nl\" href=\"#\" aria-current=\"page\">Work</a><a class=\"ds-nl\" href=\"#\">Services</a><a class=\"ds-nl\" href=\"#\">Writing</a></nav>",
+      "css": ".ds-strip{display:flex;align-items:center;gap:4px;min-height:64px;padding:0 24px;background:var(--sign,#16181d);color:var(--sign-ink,#f4f5f2)}.ds-brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:inherit;font:700 1.375rem/1 var(--font-sign,'Barlow Condensed',sans-serif);text-decoration:none}.ds-brand svg{width:30px;height:30px}.ds-nl{padding:8px 12px;border-radius:6px;color:var(--sign-ink,#f4f5f2);font:500 1rem/1.6 var(--font-text,Barlow,sans-serif);text-decoration:none;transition:background-color .15s ease}.ds-nl:hover{background:rgb(255 255 255/.1)}.ds-nl:focus-visible{outline:3px solid var(--focus,#1c5ab3);outline-offset:3px}.ds-nl[aria-current=page]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.45em}"
+    },
+    {
+      "name": "Vertical Route List",
+      "kind": "custom",
+      "refersTo": "stops",
+      "description": "Section items as stations on a 7px line-coloured spine.",
+      "html": "<ol class=\"ds-stops\" style=\"--l:var(--career,#d22f29)\"><li><h4>Backend Engineer</h4><p>CODR · 2022 – 2025</p></li><li><h4>Full Stack Developer</h4><p>Batara Guru · 2021 – 2022</p></li></ol>",
+      "css": ".ds-stops{position:relative;margin:0;padding:0;list-style:none;color:var(--ink,#16181d)}.ds-stops li{position:relative;padding:0 0 48px 60px}.ds-stops li:last-child{padding-bottom:0}.ds-stops li:not(:last-child)::after{content:'';position:absolute;left:14px;top:14px;bottom:-14px;width:7px;background:var(--l)}.ds-stops li::before{content:'';position:absolute;z-index:1;left:6px;top:4px;width:23px;height:23px;box-sizing:border-box;border:4px solid var(--ink,#16181d);border-radius:50%;background:var(--panel,#fff)}.ds-stops h4{margin:0;font:600 1.625rem/1.1 var(--font-sign,'Barlow Condensed',sans-serif)}.ds-stops p{margin:6px 0 0;color:var(--muted,#5f6570);font:400 .9375rem/1.6 var(--font-text,Barlow,sans-serif)}"
+    },
+    {
+      "name": "Departure Board",
+      "kind": "card",
+      "refersTo": "departure-board",
+      "description": "Near-black skills board with uppercase condensed row labels.",
+      "html": "<aside class=\"ds-board\"><h3>Skills</h3><dl><div><dt>Languages</dt><dd>Go, JavaScript, PHP</dd></div><div><dt>Data</dt><dd>PostgreSQL, MySQL, Redis</dd></div></dl></aside>",
+      "css": ".ds-board{max-width:360px;padding:28px 28px 24px;border-radius:12px;background:var(--sign,#16181d);color:var(--sign-ink,#f4f5f2);font-family:var(--font-text,Barlow,sans-serif)}.ds-board h3{margin:0 0 12px;font:700 1.75rem/1.05 var(--font-sign,'Barlow Condensed',sans-serif)}.ds-board dl{margin:0}.ds-board div{display:grid;gap:2px;padding:12px 0;border-top:1px solid var(--sign-rule,#31353d)}.ds-board dt{color:var(--sign-muted,#a9aeb6);font:600 .9375rem/1.4 var(--font-sign,'Barlow Condensed',sans-serif);letter-spacing:.06em;text-transform:uppercase}.ds-board dd{margin:0;font-size:1.0625rem}"
+    },
+    {
+      "name": "Now Badge",
+      "kind": "chip",
+      "refersTo": "now-badge",
+      "description": "Signal-yellow marker for the Now interchange; the only use of yellow.",
+      "html": "<span class=\"ds-now\">Now</span>",
+      "css": ".ds-now{display:inline-block;padding:2px 10px;border-radius:5px;background:var(--signal,#f6b900);color:#16181d;font:700 1.0625rem/1.4 var(--font-sign,'Barlow Condensed',sans-serif)}"
+    },
+    {
+      "name": "Copy Button",
+      "kind": "button",
+      "refersTo": "copy-button",
+      "description": "Quiet outlined utility button on sign surfaces.",
+      "html": "<div style=\"background:#16181d;padding:16px\"><button class=\"ds-copy\" type=\"button\">Copy</button></div>",
+      "css": ".ds-copy{padding:4px 12px;border:1.5px solid var(--sign-rule,#31353d);border-radius:6px;background:transparent;color:var(--sign-ink,#f4f5f2);font:500 .875rem/1.4 var(--font-text,Barlow,sans-serif);cursor:pointer;transition:border-color .15s ease}.ds-copy:hover{border-color:var(--sign-muted,#a9aeb6)}.ds-copy:focus-visible{outline:3px solid var(--focus,#1c5ab3);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Commuter Line Map",
+    "overview": "The site is a Jakarta commuter-rail network map of one engineer's working life. Jobs, products and freelance offers are stations on coloured lines, and every line runs to a single interchange called \"Now\". Colour is wayfinding, never decoration: a visitor learns in the hero which line is theirs (red for hiring, blue for clients) and then meets the same colour beside every section, title bullet, route line and call to action that belongs to it.\n\nThe ground is white enamel signage (day map) with a near-black enamel sign strip across the top, a near-black departure board for skills and a near-black terminus for contact. The night map is the same system with brighter line colours on a dark ground, never a separate theme. Type is station-sign Barlow Condensed for anything a traveller reads at a glance (names, titles, actions, station labels) over plain Barlow for reading text. Surfaces are flat; the only shadows sit under photographed objects (CV sheets, product screenshots).\n\nMotion is one authored moment: on load the route lines draw toward \"Now\" with an exponential ease-out, staggered per line. Nothing else enters. The signature interaction is line isolation: hovering or focusing a line key or a station dims every other line to 14% opacity.",
+    "keyCharacteristics": [
+      "Line colours carry fixed meaning: red Career, blue Freelance, green Product, signal yellow \"Now\" only.",
+      "Sections run beside a vertical route line in their line colour, with a ringed station dot per item.",
+      "Station-sign condensed type for anything scanned, Barlow for anything read.",
+      "Flat enamel surfaces; tonal panels and near-black sign surfaces carry hierarchy, not shadows.",
+      "Day and night maps share every token name; only values change."
+    ],
+    "rules": [
+      {
+        "name": "The Line Means Something Rule",
+        "body": "A line colour appears only where the content belongs to that line. Red is hiring and employment, blue is freelance and clients, green is the product. A colour never decorates a neutral element.",
+        "section": "colors"
+      },
+      {
+        "name": "The Signal Is Now Rule",
+        "body": "Signal yellow marks the \"Now\" interchange and nothing else: not warnings, not highlights, not hover states elsewhere.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Maps Rule",
+        "body": "Night is the same map. Add a token by giving it both a day value in `:root` and a night value in `:root[data-theme=\"dark\"]`; never style night-only components.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sign Face Rule",
+        "body": "Anything a visitor scans (names, headings, signboard actions, station labels, line keys, badges) is Barlow Condensed. Anything they read in sentences is Barlow. Headings never use the text face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Caps Are Earned Rule",
+        "body": "Uppercase is reserved for the display tier (hero name, page titles, the terminus headline) and departure-board row labels. Section headlines and titles stay in sentence case.",
+        "section": "typography"
+      },
+      {
+        "name": "The Only Paper Casts Shadows Rule",
+        "body": "Shadows belong to photographed or printed objects (CV sheets, screenshots). Signboards, panels, keys and boards are enamel and stay flat.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do give every new section or list a line: put `data-line` on it, run its items beside the 7px spine with ringed station dots, and lead its heading with the matching line bullet.",
+      "Do make the primary action a full line-colour signboard plate in the colour of the audience it serves.",
+      "Do use Barlow Condensed for anything scanned and Barlow for sentences.",
+      "Do define every new colour token twice, day in `:root` and night in `:root[data-theme=\"dark\"]`.",
+      "Do use the authored arrow partial (right, out, down, left) for directional cues.",
+      "Do keep motion to the single route draw and to short state transitions (0.15–0.25s); respect reduced motion."
+    ],
+    "donts": [
+      "Don't use signal yellow for anything except the \"Now\" marker.",
+      "Don't use a line colour on content that does not belong to that line, or as a generic success, error or highlight colour.",
+      "Don't add shadows to enamel surfaces (signboards, panels, keys, boards); only paper and screenshots lift.",
+      "Don't add entrance animations, scroll reveals or a second animated moment.",
+      "Don't return to the dark developer-portfolio pattern: hero greeting, tech-badge cloud, equal project cards.",
+      "Don't put small uppercase labels above headings; uppercase lives only on display titles and board row labels."
+    ]
+  }
+}
