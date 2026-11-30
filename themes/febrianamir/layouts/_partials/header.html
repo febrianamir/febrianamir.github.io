@@ -1,6 +1,6 @@
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="brand" href="/" {{ if .IsHome }}aria-current="page"{{ end }}>
+    <a class="brand" href="{{ site.Home.RelPermalink }}" {{ if .IsHome }}aria-current="page"{{ end }}>
       <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
         <path d="M3 22 H11 L19 10 H29" class="brand-line"/>
         <circle cx="19" cy="10" r="5" class="brand-stop"/>
@@ -8,7 +8,8 @@
       <span>Febrian Amir</span>
     </a>
     {{ partial "menu.html" (dict "menuID" "main" "page" .) }}
-    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to night map">
+    {{ partial "lang-switch.html" . }}
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="{{ T "switchToNight" }}" data-label-night="{{ T "switchToNight" }}" data-label-day="{{ T "switchToDay" }}">
       <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <circle cx="12" cy="12" r="4.5"/>
         <path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>

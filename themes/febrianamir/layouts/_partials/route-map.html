@@ -5,29 +5,29 @@ for narrow screens. Every station links to the section that explains it.
 */ -}}
 <figure class="routemap" data-routemap>
   <svg class="routemap-svg routemap-wide" viewBox="0 0 880 560" role="img" aria-labelledby="rm-title rm-desc">
-    <title id="rm-title">Route map of Febrian Amir's work</title>
-    <desc id="rm-desc">Three lines meet at one station, Now. The career line runs from a 2021 bootcamp through Batara Guru to CODR, where a branch serves MSL Lelang, Caready, Tomazz and Birdmobil. The freelance line serves web apps and MVPs, and backend and APIs. The product line serves BikininCV. At Now: open to work and taking projects.</desc>
+    <title id="rm-title">{{ T "mapTitle" }}</title>
+    <desc id="rm-desc">{{ T "mapDesc" }}</desc>
 
     <g class="rm-group" data-line="product">
       <path class="rm-path" pathLength="1" d="M200 110 H470 L600 240 H650"/>
       <path class="rm-end" d="M200 96 V124"/>
-      <a class="rm-station" href="#bikinincv">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#bikinincv">
         <circle class="rm-stop" cx="300" cy="110" r="8"/>
         <text class="rm-name" x="300" y="86" text-anchor="middle">BikininCV</text>
-        <text class="rm-sub" x="300" y="144" text-anchor="middle">Own product · 2026</text>
+        <text class="rm-sub" x="300" y="144" text-anchor="middle">{{ T "ownProductYear" }}</text>
       </a>
     </g>
 
     <g class="rm-group" data-line="freelance">
       <path class="rm-path" pathLength="1" d="M50 200 H300 L375 275 H650"/>
       <path class="rm-end" d="M50 186 V214"/>
-      <a class="rm-station" href="#services">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#services">
         <circle class="rm-stop" cx="110" cy="200" r="8"/>
-        <text class="rm-name" x="110" y="176" text-anchor="middle">Web apps &amp; MVPs</text>
+        <text class="rm-name" x="110" y="176" text-anchor="middle">{{ T "webAppsMvps" }}</text>
       </a>
-      <a class="rm-station" href="#services">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#services">
         <circle class="rm-stop" cx="262" cy="200" r="8"/>
-        <text class="rm-name" x="262" y="176" text-anchor="middle">Backend &amp; APIs</text>
+        <text class="rm-name" x="262" y="176" text-anchor="middle">{{ T "backendApis" }}</text>
       </a>
     </g>
 
@@ -36,64 +36,64 @@ for narrow screens. Every station links to the section that explains it.
       <path class="rm-path rm-path-branch" pathLength="1" d="M330 390 V430 L390 490 H800"/>
       <path class="rm-end" d="M50 426 V454"/>
       <path class="rm-end" d="M800 476 V504"/>
-      <a class="rm-station" href="#experience">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#experience">
         <circle class="rm-stop" cx="82" cy="440" r="8"/>
-        <text class="rm-name" x="82" y="474" text-anchor="middle">Bootcamp</text>
+        <text class="rm-name" x="82" y="474" text-anchor="middle">{{ T "bootcamp" }}</text>
         <text class="rm-sub" x="82" y="494" text-anchor="middle">2021</text>
       </a>
-      <a class="rm-station" href="#experience">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#experience">
         <circle class="rm-stop" cx="186" cy="440" r="8"/>
         <text class="rm-name" x="186" y="474" text-anchor="middle">Batara Guru</text>
         <text class="rm-sub" x="186" y="494" text-anchor="middle">2021–22</text>
       </a>
-      <a class="rm-station" href="#experience">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#experience">
         <circle class="rm-stop rm-xchg" cx="330" cy="390" r="10"/>
         <text class="rm-name" x="330" y="348" text-anchor="middle">CODR</text>
         <text class="rm-sub" x="330" y="370" text-anchor="middle">2022–25</text>
       </a>
       {{- range $i, $p := site.Data.projects }}
       {{- $x := add 450 (mul $i 100) }}
-      <a class="rm-station" href="#project-{{ $p.id }}">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#project-{{ $p.id }}">
         <circle class="rm-stop" cx="{{ $x }}" cy="490" r="8"/>
         <text class="rm-name" x="{{ $x }}" y="526" text-anchor="middle">{{ $p.name }}</text>
       </a>
       {{- end }}
     </g>
 
-    <a class="rm-station rm-now" href="#contact">
+    <a class="rm-station rm-now" href="{{ site.Home.RelPermalink }}#contact">
       <rect class="rm-terminus" x="636" y="222" width="28" height="106" rx="14"/>
       <rect class="rm-now-badge" x="684" y="222" width="66" height="34" rx="5"/>
-      <text class="rm-now-text" x="717" y="246" text-anchor="middle">Now</text>
+      <text class="rm-now-text" x="717" y="246" text-anchor="middle">{{ T "now" }}</text>
       <circle class="rm-dot-career" cx="692" cy="282" r="6"/>
-      <text class="rm-status" x="706" y="289">Open to work</text>
+      <text class="rm-status" x="706" y="289">{{ T "openToWork" }}</text>
       <circle class="rm-dot-freelance" cx="692" cy="310" r="6"/>
-      <text class="rm-status" x="706" y="317">Taking projects</text>
+      <text class="rm-status" x="706" y="317">{{ T "takingProjects" }}</text>
     </a>
   </svg>
 
   <svg class="routemap-svg routemap-tall" viewBox="0 0 360 690" role="img" aria-labelledby="rm-title-m">
-    <title id="rm-title-m">Route map of Febrian Amir's work: career, freelance and product lines meeting at Now</title>
+    <title id="rm-title-m">{{ T "mapTitleTall" }}</title>
 
     <g class="rm-group" data-line="product">
       <path class="rm-path" pathLength="1" d="M134 172 V44"/>
       <path class="rm-end" d="M120 172 H148"/>
-      <a class="rm-station" href="#bikinincv">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#bikinincv">
         <circle class="rm-stop" cx="134" cy="140" r="8"/>
         <text class="rm-name" x="156" y="138">BikininCV</text>
-        <text class="rm-sub" x="156" y="156">Own product · 2026</text>
+        <text class="rm-sub" x="156" y="156">{{ T "ownProductYear" }}</text>
       </a>
     </g>
 
     <g class="rm-group" data-line="freelance">
       <path class="rm-path" pathLength="1" d="M92 290 V44"/>
       <path class="rm-end" d="M78 290 H106"/>
-      <a class="rm-station" href="#services">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#services">
         <circle class="rm-stop" cx="92" cy="215" r="8"/>
-        <text class="rm-name" x="114" y="221">Backend &amp; APIs</text>
+        <text class="rm-name" x="114" y="221">{{ T "backendApis" }}</text>
       </a>
-      <a class="rm-station" href="#services">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#services">
         <circle class="rm-stop" cx="92" cy="258" r="8"/>
-        <text class="rm-name" x="114" y="264">Web apps &amp; MVPs</text>
+        <text class="rm-name" x="114" y="264">{{ T "webAppsMvps" }}</text>
       </a>
     </g>
 
@@ -102,51 +102,51 @@ for narrow screens. Every station links to the section that explains it.
       <path class="rm-path rm-path-branch" pathLength="1" d="M90 575 V402 L50 362"/>
       <path class="rm-end" d="M36 676 H64"/>
       <path class="rm-end" d="M76 575 H104"/>
-      <a class="rm-station" href="#experience">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#experience">
         <circle class="rm-stop rm-xchg" cx="50" cy="330" r="10"/>
         <text class="rm-name" x="74" y="327">CODR</text>
         <text class="rm-sub" x="74" y="345">Backend Engineer · 2022–25</text>
       </a>
       {{- range $i, $p := site.Data.projects }}
       {{- $y := add 425 (mul $i 40) }}
-      <a class="rm-station" href="#project-{{ $p.id }}">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#project-{{ $p.id }}">
         <circle class="rm-stop" cx="90" cy="{{ $y }}" r="8"/>
         <text class="rm-name" x="112" y="{{ add $y 6 }}">{{ $p.name }}</text>
       </a>
       {{- end }}
-      <a class="rm-station" href="#experience">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#experience">
         <circle class="rm-stop" cx="50" cy="612" r="8"/>
         <text class="rm-name" x="72" y="618">Batara Guru <tspan class="rm-sub">2021–22</tspan></text>
       </a>
-      <a class="rm-station" href="#experience">
+      <a class="rm-station" href="{{ site.Home.RelPermalink }}#experience">
         <circle class="rm-stop" cx="50" cy="650" r="8"/>
-        <text class="rm-name" x="72" y="656">Bootcamp <tspan class="rm-sub">2021</tspan></text>
+        <text class="rm-name" x="72" y="656">{{ T "bootcamp" }} <tspan class="rm-sub">2021</tspan></text>
       </a>
     </g>
 
-    <a class="rm-station rm-now" href="#contact">
+    <a class="rm-station rm-now" href="{{ site.Home.RelPermalink }}#contact">
       <rect class="rm-terminus" x="28" y="30" width="128" height="28" rx="14"/>
       <rect class="rm-now-badge" x="172" y="29" width="54" height="30" rx="5"/>
-      <text class="rm-now-text" x="199" y="50" text-anchor="middle">Now</text>
+      <text class="rm-now-text" x="199" y="50" text-anchor="middle">{{ T "now" }}</text>
       <circle class="rm-dot-career" cx="178" cy="81" r="5"/>
-      <text class="rm-status" x="190" y="87">Open to work</text>
+      <text class="rm-status" x="190" y="87">{{ T "openToWork" }}</text>
       <circle class="rm-dot-freelance" cx="178" cy="105" r="5"/>
-      <text class="rm-status" x="190" y="111">Taking projects</text>
+      <text class="rm-status" x="190" y="111">{{ T "takingProjects" }}</text>
     </a>
   </svg>
 
   <figcaption class="routemap-key">
-    <a class="line-key" href="#experience" data-key="career">
-      <span class="line-bullet" data-line="career" aria-hidden="true">C</span>
-      <span>Career line</span>
+    <a class="line-key" href="{{ site.Home.RelPermalink }}#experience" data-key="career">
+      <span class="line-bullet" data-line="career" aria-hidden="true">{{ T "careerLetter" }}</span>
+      <span>{{ T "careerLine" }}</span>
     </a>
-    <a class="line-key" href="#services" data-key="freelance">
-      <span class="line-bullet" data-line="freelance" aria-hidden="true">F</span>
-      <span>Freelance line</span>
+    <a class="line-key" href="{{ site.Home.RelPermalink }}#services" data-key="freelance">
+      <span class="line-bullet" data-line="freelance" aria-hidden="true">{{ T "freelanceLetter" }}</span>
+      <span>{{ T "freelanceLine" }}</span>
     </a>
-    <a class="line-key" href="#bikinincv" data-key="product">
-      <span class="line-bullet" data-line="product" aria-hidden="true">P</span>
-      <span>Product line</span>
+    <a class="line-key" href="{{ site.Home.RelPermalink }}#bikinincv" data-key="product">
+      <span class="line-bullet" data-line="product" aria-hidden="true">{{ T "productLetter" }}</span>
+      <span>{{ T "productLine" }}</span>
     </a>
   </figcaption>
 </figure>

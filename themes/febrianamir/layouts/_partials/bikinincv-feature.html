@@ -1,0 +1,33 @@
+{{- /*
+BikininCV feature panel.
+@context {string} heading  "h2" or "h3".
+@context {bool}   steps    Show the three-step mini line and the note.
+*/ -}}
+{{- $h := .heading }}
+<article class="feature" id="bikinincv" aria-labelledby="bikinincv-title">
+  <div class="feature-copy">
+    {{- $bullet := printf `<span class="line-bullet" data-line="product" aria-hidden="true">%s</span>` (T "productLetter") | safeHTML }}
+    {{- if eq $h "h2" }}
+    <h2 class="line-title" id="bikinincv-title">{{ $bullet }} BikininCV</h2>
+    {{- else }}
+    <h3 class="line-title" id="bikinincv-title">{{ $bullet }} BikininCV</h3>
+    {{- end }}
+    <p class="feature-meta">{{ T "bikininMeta" }}</p>
+    <p class="feature-text">{{ T "bikininText" }}</p>
+    {{- if .steps }}
+    <ol class="mini-line" data-line="product" aria-label="{{ T "bikininHow" }}">
+      <li>{{ T "bikininStep1" }}</li>
+      <li>{{ T "bikininStep2" }}</li>
+      <li>{{ T "bikininStep3" }}</li>
+    </ol>
+    <p class="feature-note">{{ T "bikininNote" }}</p>
+    {{- end }}
+    <a class="text-action" href="/tools/bikinincv/">{{ T "openBikinin" }} {{ partial "arrow.html" "right" }}</a>
+  </div>
+
+  <a class="template-stack" href="/tools/bikinincv/" aria-label="{{ T "openBikinin" }}">
+    {{- range $i, $f := slice "001" "005" "002" }}
+    {{ partial "img.html" (dict "src" (printf "images/bikinincv/%s.webp" $f) "alt" "" "sizes" "(min-width: 960px) 300px, 55vw" "widths" (slice 360 600) "class" (printf "template-sheet sheet-%d" $i)) }}
+    {{- end }}
+  </a>
+</article>

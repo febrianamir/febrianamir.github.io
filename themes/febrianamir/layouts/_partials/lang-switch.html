@@ -1,0 +1,29 @@
+{{- /*
+Language dropdown. Links to the same page in the other language when it exists,
+otherwise to that language's home (blog posts are English-only).
+*/ -}}
+{{- $page := . }}
+{{- $current := site.Language }}
+<details class="lang-switch" data-lang-switch>
+  <summary class="lang-toggle" aria-label="{{ T "language" }}: {{ $current.LanguageName }}">
+    {{ partial "flag.html" (dict "lang" $current.Lang "uid" "current") }}
+    <span class="lang-code">{{ upper $current.Lang }}</span>
+    <svg class="lang-chevron" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>
+  </summary>
+  <ul class="lang-menu">
+    {{- range hugo.Sites }}
+    {{- $l := .Language }}
+    {{- $href := .Home.RelPermalink }}
+    {{- range $page.AllTranslations }}{{ if eq .Language.Lang $l.Lang }}{{ $href = .RelPermalink }}{{ end }}{{ end }}
+    <li>
+      <a href="{{ $href }}" hreflang="{{ $l.Lang }}" lang="{{ $l.Lang }}"{{ if eq $l.Lang $current.Lang }} aria-current="true"{{ end }}>
+        {{ partial "flag.html" (dict "lang" $l.Lang "uid" $l.Lang) }}
+        <span>{{ $l.LanguageName }}</span>
+        {{- if eq $l.Lang $current.Lang }}
+        <svg class="lang-check" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>
+        {{- end }}
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</details>

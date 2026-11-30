@@ -1,0 +1,7 @@
+{{- /* "Sep 2022 – Oct 2025", or "Jun – Aug 2021" within one year. Month names follow the site language. */ -}}
+{{- $s := time.AsTime .start }}{{ $e := time.AsTime .end -}}
+{{- if eq $s.Year $e.Year -}}
+<time datetime="{{ $s.Format "2006-01" }}">{{ $s | time.Format "Jan" }}</time> – <time datetime="{{ $e.Format "2006-01" }}">{{ $e | time.Format "Jan 2006" }}</time>
+{{- else -}}
+<time datetime="{{ $s.Format "2006-01" }}">{{ $s | time.Format "Jan 2006" }}</time> – <time datetime="{{ $e.Format "2006-01" }}">{{ $e | time.Format "Jan 2006" }}</time>
+{{- end -}}

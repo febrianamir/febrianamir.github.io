@@ -1,0 +1,93 @@
+# Teks antarmuka dan halaman utama, Bahasa Indonesia. Tulisan blog tidak diterjemahkan.
+skipToContent: Langsung ke konten
+language: Bahasa
+switchToNight: Ganti ke peta malam
+switchToDay: Ganti ke peta siang
+
+heroOffer: Software engineer yang membangun produk sampai tuntas.
+heroLede: Lebih dari 4 tahun membangun sistem Go dan JavaScript di balik platform lelang, marketplace, dan pembayaran di Indonesia. Terbuka untuk posisi full-time, dan menerima proyek freelance.
+hiringQuestion: Sedang merekrut?
+downloadCV: Unduh CV
+buildQuestion: Butuh aplikasi dibuat?
+startProject: Mulai proyek
+heroAlt: Proyek dimulai lewat WhatsApp. Lebih suka email?
+
+workTitle: Karya
+workIntro: Produk yang saya bangun dan luncurkan sendiri, serta platform produksi yang saya bangun dan kelola di tempat kerja.
+bikininMeta: Produk sendiri · Diluncurkan 2026 · Gratis
+bikininText: Pembuat CV yang berjalan sepenuhnya di browser. Pilih template, isi data Anda, lalu unduh PDF. Tanpa akun, dan data Anda tetap di perangkat Anda.
+bikininHow: Cara kerja BikininCV
+bikininStep1: Pilih satu dari 5 template
+bikininStep2: Isi data Anda
+bikininStep3: Unduh PDF-nya
+bikininNote: Saya merancang, membangun, dan merilisnya dari awal sampai akhir. Produk utuh seperti inilah yang saya bangun untuk klien.
+openBikinin: Buka BikininCV
+platformsTitle: Platform produksi
+workProject: Proyek kerja
+visitSite: "Kunjungi {{ .host }}"
+
+servicesTitle: Biar saya yang membangunnya
+servicesIntro: Saya menerima dua jenis pekerjaan freelance, dan menggarapnya sama seriusnya dengan sistem produksi di atas.
+offerWebTitle: Aplikasi web & MVP
+offerWebText: "Ide Anda menjadi produk yang berjalan dan sudah online: tampilan, backend, database, sampai peluncuran. BikininCV salah satu yang saya bangun dan rilis dengan cara ini."
+offerWebFit: founder yang ingin menguji ide, dan bisnis yang ingin memindahkan proses dari spreadsheet ke aplikasi sungguhan.
+offerApiTitle: Backend & API
+offerApiText: "API dan layanan untuk produk yang sudah berjalan: Go atau Node.js, model data SQL dan NoSQL, worker Kafka dan Redis, serta integrasi payment gateway dan ERP."
+offerApiFit: tim yang butuh backend dibangun, dikembangkan, atau dipindahkan ke stack yang lebih cepat, misalnya dari Laravel ke Go.
+goodFit: "Cocok untuk:"
+processTitle: Alur pengerjaan proyek
+step1Title: Hubungi saya
+step1Text: Cukup beberapa kalimat lewat WhatsApp atau email tentang apa yang Anda butuhkan.
+step2Title: Sepakati ruang lingkup
+step2Text: Kita tentukan apa yang dirilis lebih dulu, jadwalnya, dan cara Anda memantau progres.
+step3Title: Bangun dan serah terima
+step3Text: Saya membangun bertahap agar bisa langsung Anda coba, lalu deploy dan menyerahkan kode beserta aksesnya.
+messageWhatsApp: Kirim pesan via WhatsApp
+orEmail: Atau email ke
+replyLanguages: Saya membalas dalam Bahasa Indonesia atau Inggris.
+
+experienceTitle: Pengalaman
+experienceIntro: Lebih dari 4 tahun di backend dan frontend, semuanya sudah berjalan di production.
+skillsTitle: Keahlian
+spoken: Bahasa
+downloadFullCV: Unduh CV lengkap (PDF)
+
+writingTitle: Tulisan
+writingIntro: Catatan tentang membangun produk dan cara saya bekerja. Ditulis dalam bahasa Inggris.
+allPosts: Semua tulisan
+
+now: Kini
+openToWork: Terbuka untuk bekerja
+takingProjects: Menerima proyek
+contactTitle: Terbuka untuk bekerja. Menerima proyek.
+portraitAlt: Foto Febrian Amir
+hiringTitle: Rekrutmen
+hiringText: Unduh CV saya, atau hubungi saya lewat email atau LinkedIn.
+downloadCVPdf: Unduh CV (PDF)
+copy: Salin
+copied: Tersalin
+copyFailed: Gagal menyalin
+projectsTitle: Proyek
+projectsText: Ceritakan apa yang ingin Anda bangun. WhatsApp paling cepat.
+emailAboutProject: Email soal proyek
+emailSubject: Pertanyaan proyek
+
+careerLine: Jalur Karier
+freelanceLine: Jalur Freelance
+productLine: Jalur Produk
+careerLetter: K
+freelanceLetter: F
+productLetter: P
+ownProductYear: Produk sendiri · 2026
+webAppsMvps: Aplikasi web & MVP
+backendApis: Backend & API
+bootcamp: Bootcamp
+mapTitle: Peta rute perjalanan kerja Febrian Amir
+mapDesc: Tiga jalur bertemu di satu stasiun, Kini. Jalur karier berangkat dari bootcamp 2021, melewati Batara Guru, menuju CODR, lalu bercabang ke MSL Lelang, Caready, Tomazz, dan Birdmobil. Jalur freelance melayani aplikasi web dan MVP, serta backend dan API. Jalur produk melayani BikininCV. Di stasiun Kini, terbuka untuk bekerja dan menerima proyek.
+mapTitleTall: "Peta rute perjalanan kerja Febrian Amir: jalur karier, freelance, dan produk bertemu di Kini"
+
+minRead: "{{ .Count }} menit baca"
+nothingYet: Belum ada apa-apa di sini.
+projectsCta: Ingin dibuatkan yang seperti ini?
+projectsCtaLink: Lihat cara saya bekerja dengan klien
+home: Beranda

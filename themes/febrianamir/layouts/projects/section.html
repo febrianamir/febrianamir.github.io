@@ -5,45 +5,16 @@
     {{ with .Content }}<div class="page-intro">{{ . }}</div>{{ end }}
   </header>
 
-  <article class="feature" id="bikinincv" aria-labelledby="bikinincv-title">
-    <div class="feature-copy">
-      <h2 class="line-title" id="bikinincv-title">
-        <span class="line-bullet" data-line="product" aria-hidden="true">P</span>
-        BikininCV
-      </h2>
-      <p class="feature-meta">Own product · Launched 2026 · Free to use</p>
-      <p class="feature-text">A CV builder that runs entirely in the browser. Pick a template, fill in your details and download a PDF. No account, and your data stays on your device.</p>
-      <a class="text-action" href="/tools/bikinincv/">Open BikininCV {{ partial "arrow.html" "right" }}</a>
-    </div>
-    <a class="template-stack" href="/tools/bikinincv/" aria-label="Open BikininCV">
-      {{- range $i, $f := slice "001" "005" "002" }}
-      {{ partial "img.html" (dict "src" (printf "images/bikinincv/%s.webp" $f) "alt" "" "sizes" "(min-width: 960px) 300px, 55vw" "widths" (slice 360 600) "class" (printf "template-sheet sheet-%d" $i)) }}
-      {{- end }}
-    </a>
-  </article>
+  {{ partial "bikinincv-feature.html" (dict "heading" "h2" "steps" false) }}
 
   <div class="platforms">
     <h2 class="line-title">
-      <span class="line-bullet" data-line="career" aria-hidden="true">C</span>
-      Production platforms
+      <span class="line-bullet" data-line="career" aria-hidden="true">{{ T "careerLetter" }}</span>
+      {{ T "platformsTitle" }}
     </h2>
-    <ol class="stops" data-line="career">
-      {{- range site.Data.projects }}
-      <li class="stop project" id="project-{{ .id }}">
-        <a class="project-shot" href="{{ .url }}" rel="noopener" tabindex="-1" aria-hidden="true">
-          {{ partial "img.html" (dict "src" .image "alt" "" "sizes" "(min-width: 960px) 520px, 90vw" "widths" (slice 600 1040 1400)) }}
-        </a>
-        <div class="project-copy">
-          <h3 class="stop-title">{{ .name }}</h3>
-          <p class="stop-meta">{{ .kind }} · Work project</p>
-          <p>{{ .summary }}</p>
-          <a class="text-action" href="{{ .url }}" rel="noopener">Visit {{ .host }} {{ partial "arrow.html" "out" }}</a>
-        </div>
-      </li>
-      {{- end }}
-    </ol>
+    {{ partial "project-stops.html" (dict "heading" "h3") }}
   </div>
 
-  <p class="page-cta">Want something like this built? <a href="/#services">See how I work with clients</a>.</p>
+  <p class="page-cta">{{ T "projectsCta" }} <a href="{{ site.Home.RelPermalink }}#services">{{ T "projectsCtaLink" }}</a>.</p>
 </div>
 {{ end }}

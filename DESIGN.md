@@ -273,6 +273,11 @@ Character: a full-colour line plate, like a platform sign.
 ### Text actions
 Inline links styled as actions: 600 weight with a 2px underline in the current line colour at 0.3em offset, thickening to 3px on hover, followed by the arrow partial (right, out for external, down for downloads).
 
+### Language dropdown
+- **Style:** a `<details>` disclosure in the sign strip, matching the theme toggle: 40px tall, 1.5px sign-rule border, 8px corners, the current language's flag, its code in condensed 600 (EN, ID) and a chevron that turns when open.
+- **Menu:** a white panel (night: panel) with a 1px rule border, 10px corners and the shared paper shadow, right-aligned under the toggle. Each option is a flag, the language's own name, and a blue check on the current one. Flags are authored SVG (Union Jack for English, red-over-white for Indonesia), 3:2, with a hairline edge so white reads on white.
+- **Behaviour:** links to the same page in the other language, or to that language's home when the page has no translation (blog posts are English-only). Closes on outside click and Escape; works without JavaScript.
+
 ### Line keys (chips)
 - **Style:** white panel pill with a 1.5px rule border, a 28px line bullet and the line name in condensed 600.
 - **State:** hover or focus darkens the border to ink and isolates that line on the map. The legend is a single compact row of three keys under the map, inset to the map's left terminus; at 680px and below the three keys stack in one left-aligned column so no key sits alone on a row.

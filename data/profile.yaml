@@ -1,63 +1,84 @@
 # Single source for contact details and CV facts used across the theme.
 # Keep in step with static/documents/cv-febrian-amir.pdf (source: cv-content.json).
+# Translatable fields are maps keyed by language (en, id). Dates are YYYY-MM-DD;
+# the theme formats them with localized month names.
 email: febrianamir.work@gmail.com
 whatsapp: "62882022338723"
 whatsappDisplay: "+62 882-0223-38723"
-whatsappMessage: "Hi Febrian, I'd like to talk about a project."
+whatsappMessage:
+  en: "Hi Febrian, I'd like to talk about a project."
+  id: "Halo Febrian, saya ingin diskusi soal proyek."
 github: https://github.com/febrianamir
 linkedin: https://www.linkedin.com/in/febrianamir
 cv: /documents/cv-febrian-amir.pdf
-location: Jakarta, Indonesia
+location:
+  en: Jakarta, Indonesia
+  id: Jakarta, Indonesia
 
 experience:
   - id: codr
     company: PT Kode Inovasi Teknologi (CODR)
-    short: CODR
     role: Backend Engineer
-    start: Sep 2022
-    end: Oct 2025
+    start: 2022-09-01
+    end: 2025-10-01
     points:
-      - Built distributed, microservice-based systems for automotive commerce, B2B marketplaces, auctions and vehicle inspection.
-      - Integrated Odoo ERP with internal platforms, automating key workflows and cutting manual data entry.
-      - Connected Xendit payments (Virtual Account and QR code) so transactions process automatically.
-      - Built Kafka and Redis workers for asynchronous processing, and schedulers for maintenance and business operations.
-      - Migrated REST APIs from Laravel to Go for better performance.
-      - Monitored and debugged production with Elasticsearch, Sentry and SigNoz, working in Agile with PM, EM, QA and DevOps.
+      en:
+        - Built distributed, microservice-based systems for automotive commerce, B2B marketplaces, auctions and vehicle inspection.
+        - Integrated Odoo ERP with internal platforms, automating key workflows and cutting manual data entry.
+        - Connected Xendit payments (Virtual Account and QR code) so transactions process automatically.
+        - Built Kafka and Redis workers for asynchronous processing, and schedulers for maintenance and business operations.
+        - Migrated REST APIs from Laravel to Go for better performance.
+        - Monitored and debugged production with Elasticsearch, Sentry and SigNoz, working in Agile with PM, EM, QA and DevOps.
+      id:
+        - Membangun sistem terdistribusi berbasis microservice untuk jual beli otomotif, marketplace B2B, lelang, dan inspeksi kendaraan.
+        - Mengintegrasikan Odoo ERP dengan platform internal, mengotomatiskan alur kerja utama dan mengurangi input data manual.
+        - Menghubungkan pembayaran Xendit (Virtual Account dan QR code) agar transaksi diproses otomatis.
+        - Membangun worker Kafka dan Redis untuk pemrosesan asinkron, serta scheduler untuk pemeliharaan sistem dan operasional bisnis.
+        - Memigrasikan REST API dari Laravel ke Go untuk performa yang lebih baik.
+        - Memantau dan men-debug production dengan Elasticsearch, Sentry, dan SigNoz, bekerja secara Agile bersama PM, EM, QA, dan DevOps.
   - id: batara
     company: PT. Batara Guru Teknologi
-    short: Batara Guru
     role: Full Stack Developer
-    start: Sep 2021
-    end: Aug 2022
+    start: 2021-09-01
+    end: 2022-08-01
     points:
-      - Mostly backend, across the whole application lifecycle, from requirements with the UI/UX team to production.
-      - Built REST APIs with Go, Redis, MongoDB and MinIO object storage.
-      - Built React and Next.js interfaces and connected them to those APIs.
-      - Tested, debugged and optimized, then deployed to production VPS servers and shipped client-requested features.
+      en:
+        - Mostly backend, across the whole application lifecycle, from requirements with the UI/UX team to production.
+        - Built REST APIs with Go, Redis, MongoDB and MinIO object storage.
+        - Built React and Next.js interfaces and connected them to those APIs.
+        - Tested, debugged and optimized, then deployed to production VPS servers and shipped client-requested features.
+      id:
+        - Fokus utama di backend, di seluruh siklus aplikasi, dari kebutuhan bersama tim UI/UX sampai production.
+        - Membangun REST API dengan Go, Redis, MongoDB, dan object storage MinIO.
+        - Membangun antarmuka React dan Next.js yang terhubung ke API tersebut.
+        - Menguji, men-debug, dan mengoptimalkan aplikasi, lalu deploy ke server VPS production dan merilis fitur sesuai permintaan klien.
 
 education:
   - school: Dumbways Indonesia
-    detail: Fullstack JavaScript Bootcamp. REST APIs with Node.js, Express and MySQL, JWT auth, React and React Native.
-    when: Jun – Aug 2021
+    start: 2021-06-01
+    end: 2021-08-01
+    detail:
+      en: Fullstack JavaScript Bootcamp. REST APIs with Node.js, Express and MySQL, JWT auth, React and React Native.
+      id: Bootcamp Fullstack JavaScript. REST API dengan Node.js, Express, dan MySQL, autentikasi JWT, React, dan React Native.
 
 skills:
-  - group: Languages
+  - group: { en: Languages, id: Bahasa pemrograman }
     items: [Go, JavaScript, PHP]
-  - group: Backend
+  - group: { en: Backend, id: Backend }
     items: [Node.js, Express, Laravel, Gin, GORM]
-  - group: Data & caching
+  - group: { en: Data & caching, id: Data & caching }
     items: [PostgreSQL, MySQL, MongoDB, Redis, SQLite]
-  - group: Messaging
+  - group: { en: Messaging, id: Messaging }
     items: [Kafka, Google Pub/Sub]
-  - group: Frontend
+  - group: { en: Frontend, id: Frontend }
     items: [React, Next.js, Svelte]
-  - group: API docs
+  - group: { en: API docs, id: Dokumentasi API }
     items: [Swagger, API Blueprint]
-  - group: Tools
+  - group: { en: Tools, id: Tools }
     items: [Docker, Git, Claude Code]
 
 languages:
-  - name: Indonesian
-    level: Native
-  - name: English
-    level: Intermediate
+  - name: { en: Indonesian, id: Indonesia }
+    level: { en: native, id: bahasa ibu }
+  - name: { en: English, id: Inggris }
+    level: { en: intermediate, id: menengah }

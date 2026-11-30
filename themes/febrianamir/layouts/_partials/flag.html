@@ -1,0 +1,11 @@
+{{- /*
+Authored flag for a language.
+@context {string} lang  "en" (United Kingdom) or "id" (Indonesia).
+@context {string} uid   Unique suffix for SVG ids when a flag repeats on a page.
+*/ -}}
+{{- if eq .lang "id" -}}
+<svg class="flag" viewBox="0 0 3 2" aria-hidden="true" focusable="false"><rect width="3" height="2" fill="#fff"/><rect width="3" height="1" fill="#ce1126"/></svg>
+{{- else -}}
+{{- $s := printf "uk-s-%s" .uid }}{{ $t := printf "uk-t-%s" .uid -}}
+<svg class="flag" viewBox="0 0 60 30" aria-hidden="true" focusable="false"><clipPath id="{{ $s }}"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="{{ $t }}"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#{{ $s }})"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#{{ $t }})" stroke="#c8102e" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#c8102e" stroke-width="6"/></g></svg>
+{{- end -}}

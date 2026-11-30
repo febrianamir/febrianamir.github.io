@@ -1,0 +1,93 @@
+# Interface and home-page copy, English. Blog posts are not translated.
+skipToContent: Skip to content
+language: Language
+switchToNight: Switch to night map
+switchToDay: Switch to day map
+
+heroOffer: Software engineer who ships whole products.
+heroLede: 4+ years building the Go and JavaScript systems behind auctions, marketplaces and payments in Indonesia. Open to a full-time role, and taking freelance projects.
+hiringQuestion: Hiring?
+downloadCV: Download CV
+buildQuestion: Need something built?
+startProject: Start a project
+heroAlt: Projects start on WhatsApp. Prefer email?
+
+workTitle: Work
+workIntro: A product I built and launched on my own, and the production platforms I built and maintained at work.
+bikininMeta: Own product · Launched 2026 · Free to use
+bikininText: A CV builder that runs entirely in the browser. Pick a template, fill in your details and download a PDF. No account, and your data stays on your device.
+bikininHow: How BikininCV works
+bikininStep1: Pick one of 5 templates
+bikininStep2: Fill in your details
+bikininStep3: Download the PDF
+bikininNote: I designed, built and shipped it end to end. It is the kind of complete product I build for clients.
+openBikinin: Open BikininCV
+platformsTitle: Production platforms
+workProject: Work project
+visitSite: "Visit {{ .host }}"
+
+servicesTitle: Hire me to build it
+servicesIntro: I take on two kinds of freelance work, and give them the same care as the production systems above.
+offerWebTitle: Web apps & MVPs
+offerWebText: "Your idea taken to a working, deployed product: interface, backend, database and launch. BikininCV is one I built and shipped this way."
+offerWebFit: founders testing an idea, and businesses moving a process off spreadsheets into a real tool.
+offerApiTitle: Backend & APIs
+offerApiText: "APIs and services for a product you already run: Go or Node.js, SQL and NoSQL data models, Kafka and Redis workers, payment gateways and ERP integrations."
+offerApiFit: teams that need a backend built, extended, or moved to a faster stack, like Laravel to Go.
+goodFit: "Good fit:"
+processTitle: How a project runs
+step1Title: Message me
+step1Text: A few lines on WhatsApp or email about what you need is enough to start.
+step2Title: Agree the scope
+step2Text: We settle what ships first, the timeline, and how you will see progress.
+step3Title: Build and hand over
+step3Text: I build in small steps you can try, then deploy and hand over the code and access.
+messageWhatsApp: Message me on WhatsApp
+orEmail: Or email
+replyLanguages: I reply in English or Bahasa Indonesia.
+
+experienceTitle: Experience
+experienceIntro: 4+ years across backend and frontend, all of it shipped to production.
+skillsTitle: Skills
+spoken: Spoken
+downloadFullCV: Download the full CV (PDF)
+
+writingTitle: Writing
+writingIntro: Notes on building things, and on how I work.
+allPosts: All posts
+
+now: Now
+openToWork: Open to work
+takingProjects: Taking projects
+contactTitle: Open to work. Taking projects.
+portraitAlt: Portrait of Febrian Amir
+hiringTitle: Hiring
+hiringText: Download my CV, or reach me by email or LinkedIn.
+downloadCVPdf: Download CV (PDF)
+copy: Copy
+copied: Copied
+copyFailed: Copy failed
+projectsTitle: Projects
+projectsText: Tell me what you want built. WhatsApp is fastest.
+emailAboutProject: Email about a project
+emailSubject: Project enquiry
+
+careerLine: Career line
+freelanceLine: Freelance line
+productLine: Product line
+careerLetter: C
+freelanceLetter: F
+productLetter: P
+ownProductYear: Own product · 2026
+webAppsMvps: Web apps & MVPs
+backendApis: Backend & APIs
+bootcamp: Bootcamp
+mapTitle: Route map of Febrian Amir's work
+mapDesc: Three lines meet at one station, Now. The career line runs from a 2021 bootcamp through Batara Guru to CODR, where a branch serves MSL Lelang, Caready, Tomazz and Birdmobil. The freelance line serves web apps and MVPs, and backend and APIs. The product line serves BikininCV. At Now, open to work and taking projects.
+mapTitleTall: "Route map of Febrian Amir's work: career, freelance and product lines meeting at Now"
+
+minRead: "{{ .Count }} min read"
+nothingYet: Nothing here yet.
+projectsCta: Want something like this built?
+projectsCtaLink: See how I work with clients
+home: Home

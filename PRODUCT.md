@@ -33,7 +33,7 @@ A software engineer (strongest on the backend) who ships complete products. Pres
 - Static Hugo site on GitHub Pages, custom domain febrianamir.com (`static/CNAME`).
 - Hugo theme in `themes/febrianamir`; plain CSS, small vanilla JS; no CSS framework. Add dependencies only when truly necessary (user constraint).
 - Sections: home (about), `/projects/`, `/posts/` (blog, one post today), and the BikininCV tool at `/tools/bikinincv/` (a prebuilt static app, not part of the theme).
-- Site copy is English. BikininCV's own UI is Indonesian.
+- The site is bilingual: English at `/` (default) and Bahasa Indonesia at `/id/`, switched from a header dropdown. Interface copy lives in `i18n/en.yaml` and `i18n/id.yaml`; translatable data fields in `data/` are keyed by language. Blog posts are English-only by user decision (2026-11-30) and are not translated; the Indonesian menu links to them. BikininCV's own UI is Indonesian.
 
 ## Capabilities and Constraints
 

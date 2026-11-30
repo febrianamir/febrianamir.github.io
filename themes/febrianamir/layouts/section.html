@@ -8,14 +8,14 @@
   <ol class="stops stops-compact" data-line="ink">
     {{ range . }}
     <li class="stop">
-      <p class="stop-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+      <p class="stop-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
       <h2 class="stop-title"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h2>
       {{ with .Summary }}<p>{{ . | plainify | truncate 180 }}</p>{{ end }}
     </li>
     {{ end }}
   </ol>
   {{ else }}
-  <p class="empty">Nothing here yet.</p>
+  <p class="empty">{{ T "nothingYet" }}</p>
   {{ end }}
 </div>
 {{ end }}

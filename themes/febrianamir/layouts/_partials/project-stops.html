@@ -1,0 +1,25 @@
+{{- /*
+Production platforms as stations on the career line.
+@context {string} heading  Heading level for each project name.
+*/ -}}
+{{- $h := .heading }}
+{{- $lang := site.Language.Lang }}
+<ol class="stops" data-line="career">
+  {{- range site.Data.projects }}
+  <li class="stop project" id="project-{{ .id }}">
+    <a class="project-shot" href="{{ .url }}" rel="noopener" tabindex="-1" aria-hidden="true">
+      {{ partial "img.html" (dict "src" .image "alt" "" "sizes" "(min-width: 960px) 520px, 90vw" "widths" (slice 600 1040 1400)) }}
+    </a>
+    <div class="project-copy">
+      {{- if eq $h "h3" }}
+      <h3 class="stop-title">{{ .name }}</h3>
+      {{- else }}
+      <h4 class="stop-title">{{ .name }}</h4>
+      {{- end }}
+      <p class="stop-meta">{{ index .kind $lang }} · {{ T "workProject" }}</p>
+      <p>{{ index .summary $lang }}</p>
+      <a class="text-action" href="{{ .url }}" rel="noopener">{{ T "visitSite" (dict "host" .host) }} {{ partial "arrow.html" "out" }}</a>
+    </div>
+  </li>
+  {{- end }}
+</ol>

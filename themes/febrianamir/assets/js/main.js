@@ -6,7 +6,7 @@ function initThemeToggle() {
 
   const label = () => {
     const night = root.dataset.theme === 'dark';
-    btn.setAttribute('aria-label', night ? 'Switch to day map' : 'Switch to night map');
+    btn.setAttribute('aria-label', night ? btn.dataset.labelDay : btn.dataset.labelNight);
   };
   label();
 
@@ -57,10 +57,10 @@ function initCopyButtons() {
       clearTimeout(timer);
       try {
         await navigator.clipboard.writeText(btn.dataset.copy);
-        btn.textContent = 'Copied';
+        btn.textContent = btn.dataset.copied || 'Copied';
         btn.dataset.state = 'done';
       } catch (e) {
-        btn.textContent = 'Copy failed';
+        btn.textContent = btn.dataset.failed || 'Copy failed';
       }
       timer = setTimeout(() => {
         btn.textContent = idle;
@@ -151,8 +151,29 @@ function initHeaderHeight() {
   else window.addEventListener('resize', set);
 }
 
+// Language dropdown (<details>): close on outside click and on Escape.
+function initLangSwitch() {
+  document.querySelectorAll('[data-lang-switch]').forEach((menu) => {
+    const summary = menu.querySelector('summary');
+    document.addEventListener('click', (e) => {
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+    menu.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && menu.open) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    menu.addEventListener('toggle', () => {
+      summary.setAttribute('aria-expanded', String(menu.open));
+    });
+    summary.setAttribute('aria-expanded', 'false');
+  });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   initHeaderHeight();
+  initLangSwitch();
   initThemeToggle();
   initRouteMap();
   initCopyButtons();

@@ -1,11 +1,11 @@
 {{ define "main" }}
 <article class="article">
   <header class="article-head wrap-narrow">
-    <a class="back-link" href="{{ with .Parent }}{{ .RelPermalink }}{{ else }}/{{ end }}">{{ partial "arrow.html" "left" }} {{ with .Parent }}{{ .Title }}{{ else }}Home{{ end }}</a>
+    <a class="back-link" href="{{ with .Parent }}{{ .RelPermalink }}{{ else }}{{ site.Home.RelPermalink }}{{ end }}">{{ partial "arrow.html" "left" }} {{ with .Parent }}{{ .Title }}{{ else }}{{ T "home" }}{{ end }}</a>
     <h1 class="article-title">{{ .Title }}</h1>
     <p class="article-meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
-      · {{ .ReadingTime }} min read
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>
+      · {{ T "minRead" .ReadingTime }}
     </p>
   </header>
   <div class="prose wrap-narrow">
