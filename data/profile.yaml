@@ -11,9 +11,10 @@ whatsappMessage:
 github: https://github.com/febrianamir
 linkedin: https://www.linkedin.com/in/febrianamir
 cv: /documents/cv-febrian-amir.pdf
+# Cities Febrian is available to work in.
 location:
-  en: Jakarta, Indonesia
-  id: Jakarta, Indonesia
+  en: Jakarta & Makassar, Indonesia
+  id: Jakarta & Makassar, Indonesia
 
 experience:
   - id: codr

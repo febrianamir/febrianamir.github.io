@@ -181,6 +181,7 @@
       {{ partial "img.html" (dict "src" "images/avatar.jpg" "alt" (T "portraitAlt") "sizes" "120px" "widths" (slice 240) "class" "terminus-portrait") }}
       <div>
         <h2 id="contact-title"><span class="now-badge">{{ T "now" }}</span> {{ T "contactTitle" }}</h2>
+        <p class="terminus-cities">{{ partial "pin.html" . }} {{ T "availableCities" }}</p>
       </div>
     </div>
 

@@ -30,7 +30,7 @@ pagerSize = 10
     languageCode = 'en-US'
     weight = 1
     [languages.en.params]
-      description = 'Febrian Amir is a software engineer in Jakarta with 4+ years in Go and JavaScript. Open to a full-time role, and taking freelance projects: web apps, MVPs, backends and APIs.'
+      description = 'Febrian Amir is a software engineer available in Jakarta and Makassar, with 4+ years in Go and JavaScript. Open to a full-time role, and taking freelance projects: web apps, MVPs, backends and APIs.'
       tagline = 'Software engineer who ships whole products'
     [[languages.en.menus.main]]
       name = 'Work'
@@ -58,7 +58,7 @@ pagerSize = 10
     languageCode = 'id-ID'
     weight = 2
     [languages.id.params]
-      description = 'Febrian Amir adalah software engineer di Jakarta dengan pengalaman lebih dari 4 tahun di Go dan JavaScript. Terbuka untuk posisi full-time, dan menerima proyek freelance: aplikasi web, MVP, backend, dan API.'
+      description = 'Febrian Amir adalah software engineer yang tersedia di Jakarta dan Makassar, dengan pengalaman lebih dari 4 tahun di Go dan JavaScript. Terbuka untuk posisi full-time, dan menerima proyek freelance: aplikasi web, MVP, backend, dan API.'
       tagline = 'Software engineer yang membangun produk sampai tuntas'
     [[languages.id.menus.main]]
       name = 'Karya'

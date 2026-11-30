@@ -13,7 +13,7 @@ Two audiences visit febrianamir.com, and both must leave knowing whether to cont
 1. **Hiring side**: recruiters, engineering managers and tech leads screening a software engineer. They skim fast, want proof of real production work, the stack, years of experience, and a CV they can download.
 2. **Client side**: founders, small businesses and teams who need software built. They want to know what Febrian can build for them, see shipped products, and reach him quickly.
 
-No specific job target is stated publicly (user decision): the site signals openness to work without naming a role or location.
+No specific job role is stated publicly (user decision). Available cities are Jakarta and Makassar, Indonesia (user decision, 2026-11-30); show them beside the open-to-work signal.
 
 ## Product Purpose
 
