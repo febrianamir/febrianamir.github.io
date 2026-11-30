@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $lang := site.Language.Lang }}
-{{- $p := site.Data.profile }}
+{{- $p := hugo.Data.profile }}
 {{- $wa := printf "https://wa.me/%s?text=%s" $p.whatsapp (replace (urlquery (index $p.whatsappMessage $lang)) "+" "%20") }}
 {{- $home := site.Home.RelPermalink }}
 

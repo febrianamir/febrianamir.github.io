@@ -51,7 +51,7 @@ for narrow screens. Every station links to the section that explains it.
         <text class="rm-name" x="330" y="348" text-anchor="middle">CODR</text>
         <text class="rm-sub" x="330" y="370" text-anchor="middle">2022–25</text>
       </a>
-      {{- range $i, $p := site.Data.projects }}
+      {{- range $i, $p := hugo.Data.projects }}
       {{- $x := add 450 (mul $i 100) }}
       <a class="rm-station" href="{{ site.Home.RelPermalink }}#project-{{ $p.id }}">
         <circle class="rm-stop" cx="{{ $x }}" cy="490" r="8"/>
@@ -108,7 +108,7 @@ for narrow screens. Every station links to the section that explains it.
         <text class="rm-name" x="74" y="327">CODR</text>
         <text class="rm-sub" x="74" y="345">Backend Engineer · 2022–25</text>
       </a>
-      {{- range $i, $p := site.Data.projects }}
+      {{- range $i, $p := hugo.Data.projects }}
       {{- $y := add 425 (mul $i 40) }}
       <a class="rm-station" href="{{ site.Home.RelPermalink }}#project-{{ $p.id }}">
         <circle class="rm-stop" cx="90" cy="{{ $y }}" r="8"/>

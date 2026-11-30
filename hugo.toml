@@ -26,8 +26,8 @@ pagerSize = 10
 # the Indonesian menu links to them directly.
 [languages]
   [languages.en]
-    languageName = 'English'
-    languageCode = 'en-US'
+    label = 'English'
+    locale = 'en-US'
     weight = 1
     [languages.en.params]
       description = 'Febrian Amir is a software engineer available in Jakarta and Makassar, with 4+ years in Go and JavaScript. Open to a full-time role, and taking freelance projects: web apps, MVPs, backends and APIs.'
@@ -54,8 +54,8 @@ pagerSize = 10
       weight = 50
 
   [languages.id]
-    languageName = 'Bahasa Indonesia'
-    languageCode = 'id-ID'
+    label = 'Bahasa Indonesia'
+    locale = 'id-ID'
     weight = 2
     [languages.id.params]
       description = 'Febrian Amir adalah software engineer yang tersedia di Jakarta dan Makassar, dengan pengalaman lebih dari 4 tahun di Go dan JavaScript. Terbuka untuk posisi full-time, dan menerima proyek freelance: aplikasi web, MVP, backend, dan API.'

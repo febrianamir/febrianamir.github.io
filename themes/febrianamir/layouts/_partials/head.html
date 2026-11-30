@@ -11,7 +11,7 @@
 <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:locale" content="{{ replace site.Language.LanguageCode "-" "_" }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
 {{- if .IsTranslated }}
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">

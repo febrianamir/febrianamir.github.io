@@ -1,4 +1,4 @@
-{{- $p := site.Data.profile }}
+{{- $p := hugo.Data.profile }}
 <footer class="site-footer">
   <div class="site-footer-inner">
     <p>© {{ now.Year }} Febrian Amir · {{ index $p.location site.Language.Lang }}</p>
