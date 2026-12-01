@@ -1,0 +1,30 @@
+{{- /*
+Markdown images. Page-bundle images become responsive WebP with width and
+height set, so they don't shift the layout and load only when near the screen.
+The zoom viewer (main.js) opens the largest size via currentSrc.
+*/ -}}
+{{- $alt := .PlainText }}
+{{- $u := urls.Parse .Destination }}
+{{- $img := "" }}
+{{- if not $u.IsAbs }}
+  {{- $img = or (.Page.Resources.Get $u.Path) (resources.Get $u.Path) }}
+{{- end }}
+{{- if and $img (in (slice "png" "jpg" "jpeg" "webp") $img.MediaType.SubType) }}
+  {{- $set := slice }}
+  {{- $largest := "" }}
+  {{- range slice 720 1440 2160 }}
+    {{- if le . $img.Width }}
+      {{- $r := $img.Resize (printf "%dx webp q80" .) }}
+      {{- $set = $set | append (printf "%s %dw" $r.RelPermalink $r.Width) }}
+      {{- $largest = $r }}
+    {{- end }}
+  {{- end }}
+  {{- if not $largest }}
+    {{- $largest = $img.Resize (printf "%dx webp q80" $img.Width) }}
+    {{- $set = slice (printf "%s %dw" $largest.RelPermalink $largest.Width) }}
+  {{- end }}
+  {{- $first := $img.Resize (printf "%dx webp q80" (cond (lt $img.Width 720) $img.Width 720)) }}
+<img src="{{ $first.RelPermalink }}" srcset="{{ delimit $set ", " }}" sizes="(min-width: 800px) 720px, calc(100vw - 40px)" width="{{ $largest.Width }}" height="{{ $largest.Height }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- else }}
+<img src="{{ .Destination | safeURL }}" alt="{{ $alt }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

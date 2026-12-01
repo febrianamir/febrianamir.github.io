@@ -1,0 +1,62 @@
+{{- /* /llms.txt (https://llmstxt.org): a plain-text summary of the site for AI tools.
+Built from the same data and i18n strings as the home page, so it stays in step with it. */ -}}
+{{- $p := hugo.Data.profile -}}
+{{- $lang := site.Language.Lang -}}
+{{- $root := site.Home.Permalink -}}
+# Febrian Amir
+
+> {{ site.Params.description }}
+
+{{ T "heroLede" }} Febrian is a software engineer, strongest on the backend, who builds complete products. He is available to work in Jakarta and Makassar, Indonesia. The site is in English ({{ $root }}) and Bahasa Indonesia ({{ $root }}id/).
+
+## Contact
+
+- Email: {{ $p.email }}
+- WhatsApp: {{ $p.whatsappDisplay }} (https://wa.me/{{ $p.whatsapp }})
+- LinkedIn: {{ $p.linkedin }}
+- GitHub: {{ $p.github }}
+- CV (PDF): {{ $p.cv | absURL }}
+
+## Freelance services
+
+- {{ T "offerWebTitle" }}: {{ T "offerWebText" }} Good fit: {{ T "offerWebFit" }}
+- {{ T "offerApiTitle" }}: {{ T "offerApiText" }} Good fit: {{ T "offerApiFit" }}
+
+## Experience
+{{ range $p.experience }}
+### {{ .role }}, {{ .company }} ({{ time.Format "Jan 2006" .start }} to {{ with .end }}{{ time.Format "Jan 2006" . }}{{ else }}present{{ end }})
+{{ range index .points $lang }}
+- {{ . }}
+{{- end }}
+{{ end }}
+### Education
+{{ range $p.education }}
+- {{ .school }} ({{ time.Format "Jan 2006" .start }} to {{ time.Format "Jan 2006" .end }}): {{ index .detail $lang }}
+{{- end }}
+
+## Skills
+{{ range $p.skills }}
+- {{ index .group $lang }}: {{ delimit .items ", " }}
+{{- end }}
+- Spoken languages: {{ range $i, $l := $p.languages }}{{ if $i }}, {{ end }}{{ index $l.name $lang }} ({{ index $l.level $lang }}){{ end }}
+
+## Projects
+
+- [BikininCV]({{ "tools/bikinincv/" | absURL }}): {{ T "bikininText" }} {{ T "bikininMeta" }}. Febrian designed, built and shipped it alone. The app's interface is in Bahasa Indonesia.
+{{- range hugo.Data.projects }}
+- [{{ .name }}]({{ .url }}): {{ index .kind $lang }}. {{ index .summary $lang }} A production platform Febrian built and maintained at work.
+{{- end }}
+
+## Pages
+
+- [Home]({{ $root }}): profile, projects, services, experience and contact
+- [Beranda (Bahasa Indonesia)]({{ $root }}id/): the same page in Bahasa Indonesia
+{{- with site.GetPage "/projects" }}
+- [{{ .Title }}]({{ .Permalink }}): BikininCV and the production platforms
+{{- end }}
+{{- with site.GetPage "/posts" }}
+- [{{ .Title }}]({{ .Permalink }}): blog posts (English)
+{{- range .Pages }}
+  - [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+{{- end }}
+{{- end }}

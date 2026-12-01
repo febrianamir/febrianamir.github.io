@@ -1,0 +1,32 @@
+{{- /*
+One sitemap for both languages at /sitemap.xml, with hreflang alternates
+(en, id, x-default) and Git-based lastmod. BikininCV is a static app outside
+Hugo's pages, so it is listed by hand.
+*/ -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{{- $default := hugo.Sites.Default.Language.Lang }}
+{{- range hugo.Sites }}
+  {{- range .Pages }}
+    {{- if and .Permalink (not .Sitemap.Disable) (ne .Kind "404") }}
+  <url>
+    <loc>{{ .Permalink }}</loc>
+    {{- if not .Lastmod.IsZero }}
+    <lastmod>{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" | safeHTML }}</lastmod>
+    {{- end }}
+    {{- if .IsTranslated }}
+      {{- range .AllTranslations }}
+    <xhtml:link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}"/>
+      {{- end }}
+      {{- range where .AllTranslations "Language.Lang" $default }}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ .Permalink }}"/>
+      {{- end }}
+    {{- end }}
+  </url>
+    {{- end }}
+  {{- end }}
+{{- end }}
+  <url>
+    <loc>{{ "tools/bikinincv/" | absURL }}</loc>
+  </url>
+</urlset>

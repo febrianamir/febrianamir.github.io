@@ -1,23 +1,38 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{{- $desc := or .Description .Summary site.Params.description | plainify | strings.TrimSpace | truncate 160 }}
+{{- /* plainify keeps entities such as &rsquo;; unescape them so the attribute is escaped only once. */}}
+{{- $desc := or .Description .Summary site.Params.description | plainify | htmlUnescape | strings.TrimSpace | truncate 160 }}
 {{- if .IsHome }}{{ $desc = site.Params.description }}{{ end }}
-<title>{{ if .IsHome }}{{ site.Title }}: {{ site.Params.tagline }}{{ else }}{{ .Title }} | {{ site.Title }}{{ end }}</title>
+{{- $title := cond .IsHome (printf "%s: %s" site.Title site.Params.tagline) (printf "%s | %s" .Title site.Title) }}
+{{- if eq .Kind "404" }}{{ $title = printf "%s | %s" (T "notFoundTitle") site.Title }}{{ end }}
+<title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
+<meta name="author" content="{{ site.Params.author }}">
+{{- if eq .Kind "404" }}
+<meta name="robots" content="noindex">
+{{- end }}
 <meta name="theme-color" content="#f7f7f4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
-<meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }}{{ end }}">
-<meta property="og:description" content="{{ $desc }}">
-<meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
-<meta property="og:url" content="{{ .Permalink }}">
+{{- if ne .Kind "404" }}
 <link rel="canonical" href="{{ .Permalink }}">
-<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
 {{- if .IsTranslated }}
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}">
 {{- end }}
-<link rel="alternate" hreflang="x-default" href="{{ with .Translations }}{{ range . }}{{ if eq .Language.Lang "en" }}{{ .Permalink }}{{ end }}{{ end }}{{ end }}{{ if eq site.Language.Lang "en" }}{{ .Permalink }}{{ end }}">
+{{- range where .AllTranslations "Language.Lang" hugo.Sites.Default.Language.Lang }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
 {{- end }}
+{{- end }}
+{{- end }}
+{{- /* The blog is English-only, so every language advertises the English posts feed. */}}
+{{- with hugo.Sites.Default.GetPage "/posts" }}
+{{- $feedTitle := printf "%s: %s" site.Title .Title }}
+{{- with .OutputFormats.Get "rss" }}
+<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $feedTitle }}">
+{{- end }}
+{{- end }}
+{{ partial "social.html" (dict "page" . "desc" $desc) }}
+{{ partial "schema.html" (dict "page" . "desc" $desc) }}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>
   (function () {

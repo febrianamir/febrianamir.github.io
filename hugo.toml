@@ -4,6 +4,39 @@ defaultContentLanguageInSubdir = false
 title = 'Febrian Amir'
 theme = 'febrianamir'
 pagerSize = 10
+timeZone = 'Asia/Makassar'
+
+# Search and AI crawlers: robots.txt from layouts/robots.txt, sitemap dates from Git.
+enableRobotsTXT = true
+enableGitInfo = true
+disableDefaultLanguageRedirect = true
+
+# No tags or categories are used; don't publish empty taxonomy pages.
+# Hugo's per-language sitemaps are replaced by one /sitemap.xml for both
+# languages (layouts/home.sitemapall.xml), so it is disabled here.
+disableKinds = ['taxonomy', 'term', 'sitemap']
+
+[frontmatter]
+  lastmod = ['lastmod', ':git', 'date']
+
+# /llms.txt: a plain-text summary of the site for AI tools (layouts/home.llms.txt).
+[outputFormats]
+  [outputFormats.llms]
+    mediaType = 'text/plain'
+    baseName = 'llms'
+    isPlainText = true
+    notAlternative = true
+    permalinkable = false
+  [outputFormats.sitemapall]
+    mediaType = 'application/xml'
+    baseName = 'sitemap'
+    isPlainText = false
+    notAlternative = true
+    permalinkable = false
+
+[outputs]
+  home = ['html', 'rss', 'llms', 'sitemapall']
+  section = ['html', 'rss']
 
 [params]
   author = 'Febrian Amir'

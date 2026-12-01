@@ -1,0 +1,178 @@
+{{- /*
+Structured data (JSON-LD) for search engines and AI answer engines.
+Every page carries the Person and the WebSite; each page kind adds its own node.
+Facts come from data/profile.yaml and data/projects.yaml, the same sources the pages use.
+@context {page}   page  The current page.
+@context {string} desc  The meta description.
+*/ -}}
+{{- $page := .page }}
+{{- if ne $page.Kind "404" }}
+{{- $p := hugo.Data.profile }}
+{{- $lang := site.Language.Lang }}
+{{- $root := hugo.Sites.Default.Home.Permalink }}
+{{- $person := dict "@id" (printf "%s#person" $root) }}
+{{- $website := dict "@id" (printf "%s#website" $root) }}
+{{- $time := "2006-01-02T15:04:05-07:00" }}
+
+{{- $skills := slice }}
+{{- range $p.skills }}{{ $skills = $skills | append .items }}{{ end }}
+{{- $skills = $skills | uniq }}
+
+{{- $country := dict "@type" "Country" "name" "Indonesia" }}
+{{- $cities := slice
+  (dict "@type" "City" "name" "Jakarta" "containedInPlace" $country)
+  (dict "@type" "City" "name" "Makassar" "containedInPlace" $country) }}
+
+{{- $languages := slice }}
+{{- range $p.languages }}
+  {{- $languages = $languages | append (dict "@type" "Language" "name" .name.en) }}
+{{- end }}
+
+{{- $avatar := "" }}
+{{- with resources.Get "images/avatar.jpg" }}{{ $avatar = (.Resize "400x jpg q82").Permalink }}{{ end }}
+
+{{- $offers := slice }}
+{{- range slice "Web" "Api" }}
+  {{- $offers = $offers | append (dict
+    "@type" "Offer"
+    "itemOffered" (dict
+      "@type" "Service"
+      "name" (T (printf "offer%sTitle" .))
+      "description" (T (printf "offer%sText" .))
+      "provider" $person)) }}
+{{- end }}
+
+{{- $alumni := slice }}
+{{- range $p.education }}
+  {{- $alumni = $alumni | append (dict "@type" "EducationalOrganization" "name" .school) }}
+{{- end }}
+
+{{- $personNode := dict
+  "@type" "Person"
+  "@id" (index $person "@id")
+  "name" "Febrian Amir"
+  "givenName" "Febrian"
+  "familyName" "Amir"
+  "url" $root
+  "image" $avatar
+  "jobTitle" "Software Engineer"
+  "description" site.Params.description
+  "email" (printf "mailto:%s" $p.email)
+  "telephone" (printf "+%s" $p.whatsapp)
+  "sameAs" (slice $p.github $p.linkedin)
+  "knowsAbout" $skills
+  "knowsLanguage" $languages
+  "alumniOf" $alumni
+  "hasOccupation" (dict
+    "@type" "Occupation"
+    "name" "Software Engineer"
+    "occupationLocation" $cities
+    "skills" (delimit $skills ", "))
+  "makesOffer" $offers }}
+
+{{- $websiteNode := dict
+  "@type" "WebSite"
+  "@id" (index $website "@id")
+  "url" $root
+  "name" site.Title
+  "description" site.Params.description
+  "inLanguage" (slice "en" "id")
+  "author" $person
+  "publisher" $person }}
+
+{{- $bikinin := dict
+  "@type" "WebApplication"
+  "@id" (printf "%stools/bikinincv/#app" $root)
+  "name" "BikininCV"
+  "url" (printf "%stools/bikinincv/" $root)
+  "description" (T "bikininText")
+  "applicationCategory" "BusinessApplication"
+  "operatingSystem" "Any (runs in the web browser)"
+  "inLanguage" "id"
+  "isAccessibleForFree" true
+  "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "IDR")
+  "creator" $person
+  "author" $person }}
+
+{{- $platforms := slice }}
+{{- range hugo.Data.projects }}
+  {{- $platforms = $platforms | append (dict
+    "@type" "WebSite"
+    "name" .name
+    "url" .url
+    "description" (index .summary $lang)
+    "genre" (index .kind $lang)
+    "contributor" $person) }}
+{{- end }}
+
+{{- $webpageID := printf "%s#webpage" $page.Permalink }}
+{{- $base := dict
+  "@id" $webpageID
+  "url" $page.Permalink
+  "name" (cond $page.IsHome site.Title $page.Title)
+  "description" .desc
+  "inLanguage" site.Language.Locale
+  "isPartOf" $website
+  "dateModified" ($page.Lastmod.Format $time) }}
+
+{{- $graph := slice $personNode $websiteNode }}
+
+{{- if $page.IsHome }}
+  {{- $graph = $graph | append (merge $base (dict
+    "@type" "ProfilePage"
+    "mainEntity" $person
+    "about" $person
+    "hasPart" (dict "@id" (index $bikinin "@id")))) $bikinin }}
+
+{{- else if $page.IsPage }}
+  {{- $article := dict
+    "@type" "BlogPosting"
+    "@id" (printf "%s#article" $page.Permalink)
+    "headline" $page.Title
+    "description" .desc
+    "url" $page.Permalink
+    "mainEntityOfPage" (dict "@id" $webpageID)
+    "datePublished" ($page.Date.Format $time)
+    "dateModified" ($page.Lastmod.Format $time)
+    "author" $person
+    "publisher" $person
+    "inLanguage" $page.Language.Locale
+    "wordCount" $page.WordCount
+    "isPartOf" $website }}
+  {{- with $page.Resources.ByType "image" }}
+    {{- $article = merge $article (dict "image" ((index . 0).Resize "1200x jpg q82").Permalink) }}
+  {{- end }}
+  {{- $graph = $graph | append (merge $base (dict "@type" "WebPage")) $article }}
+
+{{- else if eq $page.Section "projects" }}
+  {{- $items := slice }}
+  {{- range $i, $item := (slice $bikinin) | append $platforms }}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "item" $item) }}
+  {{- end }}
+  {{- $graph = $graph | append (merge $base (dict
+    "@type" "CollectionPage"
+    "about" $person
+    "mainEntity" (dict "@type" "ItemList" "itemListElement" $items))) }}
+
+{{- else }}
+  {{- $items := slice }}
+  {{- range $i, $post := $page.Pages }}
+    {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "url" $post.Permalink "name" $post.Title) }}
+  {{- end }}
+  {{- $graph = $graph | append (merge $base (dict
+    "@type" "CollectionPage"
+    "mainEntity" (dict "@type" "ItemList" "itemListElement" $items))) }}
+{{- end }}
+
+{{- /* Breadcrumbs for every page below the home page. */}}
+{{- if not $page.IsHome }}
+  {{- $crumbs := slice (dict "@type" "ListItem" "position" 1 "name" (T "home") "item" site.Home.Permalink) }}
+  {{- with $page.Parent }}{{ if not .IsHome }}
+    {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" 2 "name" .Title "item" .Permalink) }}
+  {{- end }}{{ end }}
+  {{- $crumbs = $crumbs | append (dict "@type" "ListItem" "position" (add (len $crumbs) 1) "name" $page.Title "item" $page.Permalink) }}
+  {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "@id" (printf "%s#breadcrumb" $page.Permalink) "itemListElement" $crumbs) }}
+{{- end }}
+
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" $graph | jsonify | safeJS }}</script>
+{{- end }}

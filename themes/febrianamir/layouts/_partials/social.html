@@ -1,0 +1,52 @@
+{{- /*
+Open Graph and Twitter card tags for link previews (WhatsApp, LinkedIn, Slack, X).
+@context {page}   page  The current page.
+@context {string} desc  The meta description.
+*/ -}}
+{{- $p := .page }}
+{{- $lang := site.Language.Lang }}
+
+{{- /* Share image: the first image in a post's bundle, else the language's site card. */}}
+{{- $img := "" }}
+{{- $alt := T "shareImageAlt" }}
+{{- with $p.Resources.ByType "image" }}
+  {{- with index . 0 }}
+    {{- $img = .Resize "1200x jpg q82" }}
+    {{- $alt = $p.Title }}
+  {{- end }}
+{{- end }}
+{{- if not $img }}
+  {{- $img = or (resources.Get (printf "images/og/og-%s.png" $lang)) (resources.Get "images/og/og-en.png") }}
+{{- end }}
+
+<meta property="og:site_name" content="{{ site.Title }}">
+<meta property="og:title" content="{{ cond $p.IsHome site.Title $p.Title }}">
+<meta property="og:description" content="{{ .desc }}">
+<meta property="og:type" content="{{ cond $p.IsPage "article" (cond $p.IsHome "profile" "website") }}">
+<meta property="og:url" content="{{ $p.Permalink }}">
+<meta property="og:locale" content="{{ replace site.Language.Locale "-" "_" }}">
+{{- range $p.Translations }}
+<meta property="og:locale:alternate" content="{{ replace .Language.Locale "-" "_" }}">
+{{- end }}
+{{- with $img }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+<meta property="og:image:alt" content="{{ $alt }}">
+{{- end }}
+{{- if $p.IsHome }}
+<meta property="profile:first_name" content="Febrian">
+<meta property="profile:last_name" content="Amir">
+{{- end }}
+{{- if $p.IsPage }}
+<meta property="article:published_time" content="{{ $p.Date.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:modified_time" content="{{ $p.Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+<meta property="article:author" content="{{ hugo.Sites.Default.Home.Permalink }}">
+{{- end }}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ cond $p.IsHome site.Title $p.Title }}">
+<meta name="twitter:description" content="{{ .desc }}">
+{{- with $img }}
+<meta name="twitter:image" content="{{ .Permalink }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">
+{{- end }}

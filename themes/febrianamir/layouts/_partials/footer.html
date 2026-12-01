@@ -3,6 +3,7 @@
   <div class="site-footer-inner">
     <p>© {{ now.Year }} Febrian Amir · {{ index $p.location site.Language.Lang }}</p>
     <ul class="footer-links">
+      <li><a href="{{ (site.GetPage "/projects").RelPermalink }}">{{ T "footerProjects" }}</a></li>
       <li><a href="mailto:{{ $p.email }}">Email</a></li>
       <li><a href="{{ $p.github }}" target="_blank" rel="me noopener">GitHub{{ partial "new-tab.html" . }}</a></li>
       <li><a href="{{ $p.linkedin }}" target="_blank" rel="me noopener">LinkedIn{{ partial "new-tab.html" . }}</a></li>

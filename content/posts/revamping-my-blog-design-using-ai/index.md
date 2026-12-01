@@ -1,7 +1,8 @@
 +++
 title = 'Revamping my blog design using ChatGPT and AmpCode'
-date = 2026-01-31T11:00:00-07:00
+date = 2026-01-31T11:00:00+08:00
 draft = false
+description = 'How I redesigned my blog in under 15 minutes with ChatGPT design references, a refined prompt and two passes in AmpCode. Before and after screenshots.'
 +++
 
 A couple of days ago, I realized my blog design was kind of off. I don't really know how to explain it (typical backend-heavy person), it just didn’t feel very consistent or proportional, and the colors definitely needed some improvement. So I decided to revamp it using AI, focusing purely on the visual design without significantly changing the layout or the content.

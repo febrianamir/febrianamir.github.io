@@ -1,0 +1,19 @@
+{{ define "main" }}
+{{- $home := site.Home.RelPermalink }}
+<div class="page wrap">
+  <header class="page-head">
+    <h1 class="page-title">{{ T "notFoundTitle" }}</h1>
+    <div class="page-intro"><p>{{ T "notFoundText" }}</p></div>
+  </header>
+  <ol class="stops stops-compact" data-line="career">
+    <li class="stop"><h2 class="stop-title"><a href="{{ $home }}">{{ T "home" }}</a></h2></li>
+    {{- with site.GetPage "/projects" }}
+    <li class="stop"><h2 class="stop-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2></li>
+    {{- end }}
+    {{- with hugo.Sites.Default.GetPage "/posts" }}
+    <li class="stop"><h2 class="stop-title"><a href="{{ .RelPermalink }}" hreflang="en">{{ .Title }}</a></h2></li>
+    {{- end }}
+    <li class="stop"><h2 class="stop-title"><a href="{{ $home }}#contact">{{ T "notFoundContact" }}</a></h2></li>
+  </ol>
+</div>
+{{ end }}
